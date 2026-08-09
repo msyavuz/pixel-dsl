@@ -1,6 +1,6 @@
 {
 	"name": "@pixel-dsl/lsp",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Language server for Pixel-DSL — diagnostics, hover, and completion, powered by @pixel-dsl/core.",
 	"keywords": [
 		"pixel-dsl",

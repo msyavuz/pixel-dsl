@@ -1,6 +1,6 @@
 {
 	"name": "@pixel-dsl/core",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Parser and deterministic PNG renderer for Pixel-DSL, an LLM-friendly pixel-art sprite language.",
 	"keywords": [
 		"pixel-art",
