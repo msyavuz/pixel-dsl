@@ -35,4 +35,4 @@ Any client that launches a stdio language server works — run `pixel-dsl-lsp --
 
 ## License
 
-ISC
+MIT

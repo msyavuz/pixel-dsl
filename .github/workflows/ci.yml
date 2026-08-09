@@ -26,6 +26,9 @@ jobs:
       - name: Lint
         run: pnpm exec biome ci .
 
+      - name: Check LICENSE copies are in sync
+        run: pnpm check:license
+
       - name: Typecheck
         run: pnpm -r typecheck
 

@@ -13,7 +13,7 @@
 		"deterministic"
 	],
 	"author": "msyavuz <salih.yavuz@proton.me>",
-	"license": "ISC",
+	"license": "MIT",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/msyavuz/pixel-dsl.git",
@@ -35,6 +35,7 @@
 		}
 	},
 	"files": [
+		"LICENSE",
 		"dist"
 	],
 	"scripts": {

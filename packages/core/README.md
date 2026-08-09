@@ -48,4 +48,4 @@ See the [grammar reference](https://github.com/msyavuz/pixel-dsl/blob/main/docs/
 
 ## License
 
-ISC
+MIT

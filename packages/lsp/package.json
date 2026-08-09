@@ -10,7 +10,7 @@
 		"pixel-art"
 	],
 	"author": "msyavuz <salih.yavuz@proton.me>",
-	"license": "ISC",
+	"license": "MIT",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/msyavuz/pixel-dsl.git",
@@ -28,6 +28,7 @@
 		"pixel-dsl-lsp": "./dist/server.js"
 	},
 	"files": [
+		"LICENSE",
 		"dist"
 	],
 	"scripts": {

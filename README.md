@@ -105,4 +105,4 @@ Full grammar, shape-op reference, and CLI usage live in the [docs](docs/). See [
 
 ## License
 
-ISC — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE).

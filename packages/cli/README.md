@@ -74,4 +74,4 @@ Then ask your agent to "make a pixel-art sprite with pixel-dsl" and it'll use th
 
 ## License
 
-ISC
+MIT

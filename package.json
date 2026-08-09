@@ -21,12 +21,13 @@
 		"lint": "pnpm -r lint",
 		"dev:playground": "pnpm --filter @pixel-dsl/playground dev",
 		"dev:docs": "pnpm --filter @pixel-dsl/docs dev",
+		"check:license": "node scripts/check-license.mjs",
 		"changeset": "changeset",
 		"version-packages": "changeset version",
 		"release": "pnpm -r build && changeset publish"
 	},
 	"keywords": [],
-	"license": "ISC",
+	"license": "MIT",
 	"packageManager": "pnpm@11.1.1",
 	"dependencies": {
 		"tsx": "^4.21.0"
