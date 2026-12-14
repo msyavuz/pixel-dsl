@@ -317,11 +317,7 @@ export interface RenderedImage {
 	data: Uint8Array; // RGBA, row-major
 }
 
-export function renderPixels(
-	program: Program,
-	opts: RenderOpts = {},
-): RenderedImage {
-	const scale = opts.scale ?? 1;
+function checkScale(scale: number) {
 	if (!Number.isInteger(scale) || scale < 1) {
 		throw new RenderError(`scale must be a positive integer, got ${scale}.`, {
 			code: "render.bad_scale",
@@ -330,13 +326,21 @@ export function renderPixels(
 			loc: { line: 1, col: 1 },
 		});
 	}
+}
 
+function resolvePalettes(program: Program): Map<string, ResolvedPalette> {
 	const { palettes, errors } = resolveProgramPalettes(program);
 	if (errors.length > 0) {
 		throw new RenderError(errors[0].message, errors[0]);
 	}
+	return palettes;
+}
 
-	const sprite = findSprite(program, opts.spriteName);
+function renderSprite(
+	sprite: SpriteDecl,
+	palettes: Map<string, ResolvedPalette>,
+	scale: number,
+): RenderedImage {
 	const palette = pickPalette(sprite, palettes);
 	const expected = sprite.width * sprite.height;
 
@@ -385,9 +389,46 @@ export function renderPixels(
 	return { width, height, data };
 }
 
-export function render(program: Program, opts: RenderOpts = {}): Uint8Array {
-	const { width, height, data } = renderPixels(program, opts);
+export function renderPixels(
+	program: Program,
+	opts: RenderOpts = {},
+): RenderedImage {
+	const scale = opts.scale ?? 1;
+	checkScale(scale);
+	const palettes = resolvePalettes(program);
+	const sprite = findSprite(program, opts.spriteName);
+	return renderSprite(sprite, palettes, scale);
+}
+
+export interface NamedImage extends RenderedImage {
+	name: string;
+}
+
+export function renderAll(
+	program: Program,
+	opts: { scale?: number } = {},
+): NamedImage[] {
+	const scale = opts.scale ?? 1;
+	checkScale(scale);
+	const palettes = resolvePalettes(program);
+	findSprite(program);
+	return program.sprites.map((sprite) => ({
+		name: sprite.name,
+		...renderSprite(sprite, palettes, scale),
+	}));
+}
+
+export function encodePng(
+	width: number,
+	height: number,
+	data: Uint8Array,
+): Uint8Array {
 	const png = new PNG({ width, height });
 	png.data.set(data);
 	return new Uint8Array(PNG.sync.write(png));
+}
+
+export function render(program: Program, opts: RenderOpts = {}): Uint8Array {
+	const { width, height, data } = renderPixels(program, opts);
+	return encodePng(width, height, data);
 }

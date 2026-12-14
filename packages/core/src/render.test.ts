@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { decodePNG, loadFixture } from "../test/helpers.js";
 import { parse } from "./index.js";
-import { RenderError, render } from "./render.js";
+import { RenderError, render, renderAll, renderPixels } from "./render.js";
 
 function programOf(source: string) {
 	const { ast, errors } = parse(source);
@@ -210,5 +210,32 @@ describe("render", () => {
 				expect((e as RenderError).diagnostic.code).toBe("render.bad_axis");
 			}
 		});
+	});
+});
+
+describe("renderAll", () => {
+	const src = `sprite a 2x1 { #ff0000 #00ff00 }
+sprite b 1x2 { #0000ff #000000 }`;
+
+	it("renders every sprite in declaration order", () => {
+		const out = renderAll(programOf(src), { scale: 2 });
+		expect(out.map((o) => [o.name, o.width, o.height])).toEqual([
+			["a", 4, 2],
+			["b", 2, 4],
+		]);
+		expect(out[0].data.length).toBe(4 * 2 * 4);
+	});
+
+	it("first entry equals renderPixels", () => {
+		const ast = programOf(src);
+		const { name, ...first } = renderAll(ast)[0];
+		expect(name).toBe("a");
+		expect(first).toEqual(renderPixels(ast));
+	});
+
+	it("throws when there are no sprites", () => {
+		expect(() => renderAll(programOf("palette p { a a #000 }"))).toThrow(
+			RenderError,
+		);
 	});
 });

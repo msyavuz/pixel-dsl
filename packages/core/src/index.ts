@@ -44,9 +44,12 @@ export {
 	resolveProgramPalettes,
 } from "./palette.js";
 export {
+	encodePng,
+	type NamedImage,
 	RenderError,
 	type RenderedImage,
 	type RenderOpts,
 	render,
+	renderAll,
 	renderPixels,
 } from "./render.js";
