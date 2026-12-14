@@ -2,7 +2,7 @@
 
 For anything beyond a few cells, the cell grid gets unwieldy. Shape ops let you describe a sprite as composable shapes — much friendlier for humans *and* LLMs.
 
-A sprite body is **either** a cell grid **or** a sequence of ops, not both. Ops paint in order onto a transparent base; later ops overwrite earlier ones. Out-of-bounds coordinates are silently clipped.
+A sprite body is **either** a cell grid **or** a sequence of ops, not both. Ops paint in order onto a transparent base; later ops overwrite earlier ones. Coordinates may be negative, and anything out of bounds is silently clipped. Radii and sprite dimensions must be non-negative.
 
 ## `fill V`
 
@@ -22,6 +22,12 @@ sprite plank 32x4 {
   rect 0,0 31,0 #4a2812   // shadow top edge
   rect 0,3 31,3 #4a2812   // shadow bottom edge
 }
+```
+
+Negative coordinates are fine; the part outside the canvas is clipped:
+
+```pix
+sprite corner 4x4 { rect -1,-1 2,2 #fff }   // paints 0,0 to 2,2
 ```
 
 ## `pixel X,Y V`

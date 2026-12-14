@@ -37,16 +37,16 @@ sprite hero 4x4 palette=nes {
       value: (identifier))
     (rect_op
       from: (coord
-        x: (integer)
-        y: (integer))
+        x: (coord_int)
+        y: (coord_int))
       to: (coord
-        x: (integer)
-        y: (integer))
+        x: (coord_int)
+        y: (coord_int))
       value: (identifier))
     (circle_op
       center: (coord
-        x: (integer)
-        y: (integer))
+        x: (coord_int)
+        y: (coord_int))
       radius: (integer)
       value: (hex_color))
     (flip_op
@@ -77,3 +77,68 @@ sprite hero 2x2 {
       (identifier))
     (cell
       (transparent))))
+
+================================================================================
+Negative coordinates
+================================================================================
+
+sprite a 4x4 {
+  rect -1,-1 2,2 w
+  pixel -1,0 w
+  line -3,1 3,-1 w
+  circle -2,8 4 w
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (sprite_decl
+    name: (identifier)
+    size: (dimensions)
+    (rect_op
+      from: (coord
+        x: (coord_int)
+        y: (coord_int))
+      to: (coord
+        x: (coord_int)
+        y: (coord_int))
+      value: (identifier))
+    (pixel_op
+      at: (coord
+        x: (coord_int)
+        y: (coord_int))
+      value: (identifier))
+    (line_op
+      from: (coord
+        x: (coord_int)
+        y: (coord_int))
+      to: (coord
+        x: (coord_int)
+        y: (coord_int))
+      value: (identifier))
+    (circle_op
+      center: (coord
+        x: (coord_int)
+        y: (coord_int))
+      radius: (integer)
+      value: (identifier))))
+
+================================================================================
+Negative radius is an error
+================================================================================
+
+sprite a 4x4 { circle 1,1 -3 w }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (sprite_decl
+    name: (identifier)
+    size: (dimensions)
+    (ERROR
+      (coord
+        x: (coord_int)
+        y: (coord_int))
+      (coord_int))
+    (cell
+      (identifier))))

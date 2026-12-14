@@ -31,7 +31,7 @@ sprite NAME WxH [palette=PNAME] {
 }
 ```
 
-`WxH`: integer width × height, e.g. `8x8`, `64x40`.
+`WxH`: positive integer width × height, e.g. `8x8`, `64x40`. Zero or negative sizes are rejected with `parse.bad_dimension`.
 
 `palette=PNAME` (optional): bind a palette by name for the body. Defaults to the first declared palette.
 
@@ -51,7 +51,7 @@ Optional `/` between cells is treated as a row separator and ignored.
 
 ### Shape ops
 
-Painted in order on a transparent base. Later ops overwrite earlier ones. Coordinates out of bounds are silently clipped.
+Painted in order on a transparent base. Later ops overwrite earlier ones. Coordinates may be negative (`-?\d+`, e.g. `rect -1,-1 2,2 w`) and out-of-bounds coordinates are silently clipped. A circle radius must be non-negative; a negative radius is `parse.negative_radius`.
 
 ```pix
 fill V

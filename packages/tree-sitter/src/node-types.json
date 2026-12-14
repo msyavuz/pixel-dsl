@@ -75,7 +75,7 @@
         "required": true,
         "types": [
           {
-            "type": "integer",
+            "type": "coord_int",
             "named": true
           }
         ]
@@ -85,7 +85,7 @@
         "required": true,
         "types": [
           {
-            "type": "integer",
+            "type": "coord_int",
             "named": true
           }
         ]
@@ -436,6 +436,10 @@
     "type": "comment",
     "named": true,
     "extra": true
+  },
+  {
+    "type": "coord_int",
+    "named": true
   },
   {
     "type": "dimensions",
