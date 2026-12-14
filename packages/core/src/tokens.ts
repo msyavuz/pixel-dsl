@@ -19,12 +19,17 @@ export const HexColor = createToken({
 
 export const Dimensions = createToken({
 	name: "Dimensions",
-	pattern: /\d+x\d+/,
+	pattern: /-?\d+x-?\d+/,
 });
 
 export const Integer = createToken({
 	name: "Integer",
 	pattern: /\d+/,
+});
+
+export const NegInteger = createToken({
+	name: "NegInteger",
+	pattern: /-\d+/,
 });
 
 export const Identifier = createToken({
@@ -95,6 +100,7 @@ export const allTokens = [
 	HexColor,
 	Dimensions,
 	Integer,
+	NegInteger,
 	Palette,
 	Sprite,
 	Fill,

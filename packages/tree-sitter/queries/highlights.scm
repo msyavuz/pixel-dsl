@@ -37,6 +37,7 @@
 (hex_color) @string.special
 (dimensions) @number
 (integer) @number
+(coord_int) @number
 (transparent) @constant.builtin
 
 (comment) @comment

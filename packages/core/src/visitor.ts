@@ -15,6 +15,11 @@ import type {
 	SpriteDecl,
 	SpriteOp,
 } from "./ast.js";
+import {
+	badDimensionDiagnostic,
+	type Diagnostic,
+	negativeRadiusDiagnostic,
+} from "./errors.js";
 import { parserInstance } from "./parser.js";
 
 function locOf(token: IToken): Location {
@@ -27,6 +32,8 @@ const BaseVisitor = parserInstance.getBaseCstVisitorConstructor<
 >();
 
 class PixelAstBuilder extends BaseVisitor {
+	diagnostics: Diagnostic[] = [];
+
 	constructor() {
 		super();
 		this.validateVisitor();
@@ -80,6 +87,14 @@ class PixelAstBuilder extends BaseVisitor {
 		op?: CstNode[];
 	}): SpriteDecl {
 		const [w, h] = ctx.Dimensions[0].image.split("x").map(Number);
+		if (w <= 0 || h <= 0) {
+			this.diagnostics.push(
+				badDimensionDiagnostic(
+					ctx.Dimensions[0].image,
+					locOf(ctx.Dimensions[0]),
+				),
+			);
+		}
 		return {
 			type: "SpriteDecl",
 			name: ctx.name[0].image,
@@ -224,11 +239,15 @@ class PixelAstBuilder extends BaseVisitor {
 		opValue: CstNode[];
 	}): CircleOp {
 		const center = this.visit(ctx.center[0]) as { x: number; y: number };
+		const r = Number.parseInt(ctx.radius[0].image, 10);
+		if (r < 0) {
+			this.diagnostics.push(negativeRadiusDiagnostic(r, locOf(ctx.radius[0])));
+		}
 		return {
 			type: "CircleOp",
 			cx: center.x,
 			cy: center.y,
-			r: Number.parseInt(ctx.radius[0].image, 10),
+			r,
 			value: this.visit(ctx.opValue[0]) as OpValue,
 			loc: locOf(ctx.Circle[0]),
 		};

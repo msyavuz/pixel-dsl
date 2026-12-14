@@ -103,7 +103,8 @@ sprite hero 4x4 palette=nes {
 ### Body, option B: shape ops (preferred)
 
 Ops paint in order onto a fully transparent base; later ops overwrite earlier
-ones; out-of-bounds coords are silently clipped. `V` is a value: `SHORT`, `#hex`,
+ones; out-of-bounds coords (including negative ones, e.g. `rect -1,-1 2,2 w`) are silently clipped.
+Radius and sprite dimensions must be non-negative (`parse.negative_radius`, `parse.bad_dimension`). `V` is a value: `SHORT`, `#hex`,
 or `.`.
 
 | Op | Effect |

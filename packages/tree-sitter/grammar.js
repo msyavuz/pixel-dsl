@@ -1,6 +1,6 @@
 /**
  * @file Tree-sitter grammar for Pixel-DSL
- * @license ISC
+ * @license MIT
  *
  * Mirrors the canonical chevrotain grammar in @pixel-dsl/core. Keep the two in
  * sync: top-level palette/sprite declarations, cell-grid or shape-op bodies,
@@ -97,7 +97,8 @@ module.exports = grammar({
 
 		flip_op: ($) => seq("flip", field("axis", $.identifier)),
 
-		coord: ($) => seq(field("x", $.integer), ",", field("y", $.integer)),
+		coord: ($) =>
+			seq(field("x", $.coord_int), ",", field("y", $.coord_int)),
 
 		_value: ($) => choice($.identifier, $.hex_color, $.transparent),
 
@@ -105,7 +106,9 @@ module.exports = grammar({
 
 		hex_color: (_) => /#[0-9a-fA-F]{3,8}/,
 
-		dimensions: (_) => /\d+x\d+/,
+		dimensions: (_) => /-?\d+x-?\d+/,
+
+		coord_int: (_) => /-?\d+/,
 
 		integer: (_) => /\d+/,
 

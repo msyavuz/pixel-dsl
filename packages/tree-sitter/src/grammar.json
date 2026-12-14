@@ -377,7 +377,7 @@
           "name": "x",
           "content": {
             "type": "SYMBOL",
-            "name": "integer"
+            "name": "coord_int"
           }
         },
         {
@@ -389,7 +389,7 @@
           "name": "y",
           "content": {
             "type": "SYMBOL",
-            "name": "integer"
+            "name": "coord_int"
           }
         }
       ]
@@ -421,7 +421,11 @@
     },
     "dimensions": {
       "type": "PATTERN",
-      "value": "\\d+x\\d+"
+      "value": "-?\\d+x-?\\d+"
+    },
+    "coord_int": {
+      "type": "PATTERN",
+      "value": "-?\\d+"
     },
     "integer": {
       "type": "PATTERN",

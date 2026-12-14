@@ -146,4 +146,19 @@ describe("Lexer", () => {
 			{ type: "Dimensions", image: "8x8" },
 		]);
 	});
+
+	it("tokenizes negative integers and signed dimensions", () => {
+		expect(typesAndImages("-1,-2")).toEqual([
+			{ type: "NegInteger", image: "-1" },
+			{ type: "Comma", image: "," },
+			{ type: "NegInteger", image: "-2" },
+		]);
+		expect(typesAndImages("-4x4")).toEqual([
+			{ type: "Dimensions", image: "-4x4" },
+		]);
+		expect(typesAndImages("foo -1")).toEqual([
+			{ type: "Identifier", image: "foo" },
+			{ type: "NegInteger", image: "-1" },
+		]);
+	});
 });

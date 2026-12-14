@@ -13,6 +13,7 @@ import {
 	Integer,
 	LBrace,
 	Line,
+	NegInteger,
 	Palette,
 	Pixel,
 	RBrace,
@@ -117,7 +118,10 @@ class PixelParser extends CstParser {
 	private circleOp = this.RULE("circleOp", () => {
 		this.CONSUME(Circle);
 		this.SUBRULE(this.coord, { LABEL: "center" });
-		this.CONSUME(Integer, { LABEL: "radius" });
+		this.OR([
+			{ ALT: () => this.CONSUME(Integer, { LABEL: "radius" }) },
+			{ ALT: () => this.CONSUME(NegInteger, { LABEL: "radius" }) },
+		]);
 		this.SUBRULE(this.opValue);
 	});
 
@@ -127,9 +131,15 @@ class PixelParser extends CstParser {
 	});
 
 	private coord = this.RULE("coord", () => {
-		this.CONSUME(Integer, { LABEL: "x" });
+		this.OR([
+			{ ALT: () => this.CONSUME(Integer, { LABEL: "x" }) },
+			{ ALT: () => this.CONSUME(NegInteger, { LABEL: "x" }) },
+		]);
 		this.CONSUME(Comma);
-		this.CONSUME2(Integer, { LABEL: "y" });
+		this.OR2([
+			{ ALT: () => this.CONSUME2(Integer, { LABEL: "y" }) },
+			{ ALT: () => this.CONSUME2(NegInteger, { LABEL: "y" }) },
+		]);
 	});
 
 	private opValue = this.RULE("opValue", () => {
