@@ -26,8 +26,13 @@ export function parse(source: string): {
 		return { ast: null, errors };
 	}
 
+	astBuilder.diagnostics = [];
 	try {
 		const ast = astBuilder.visit(cst) as Program;
+		if (astBuilder.diagnostics.length > 0) {
+			errors.push(...astBuilder.diagnostics);
+			return { ast: null, errors };
+		}
 		return { ast, errors };
 	} catch {
 		return { ast: null, errors };

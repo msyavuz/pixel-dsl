@@ -10,6 +10,32 @@ export interface Diagnostic {
 	hint?: string;
 }
 
+export function negativeRadiusDiagnostic(
+	radius: number,
+	loc: { line: number; col: number },
+): Diagnostic {
+	return {
+		code: "parse.negative_radius",
+		severity: "error",
+		message: `Circle radius must be non-negative (got ${radius}).`,
+		loc,
+		hint: "Use a radius >= 0, e.g. `circle 3,3 2 w`. Only coordinates may be negative.",
+	};
+}
+
+export function badDimensionDiagnostic(
+	image: string,
+	loc: { line: number; col: number },
+): Diagnostic {
+	return {
+		code: "parse.bad_dimension",
+		severity: "error",
+		message: `Sprite dimensions must be positive (got ${image}).`,
+		loc,
+		hint: "Use a positive WxH size, e.g. `sprite hero 8x8 { ... }`.",
+	};
+}
+
 export function lexingErrorToDiagnostic(err: ILexingError): Diagnostic {
 	return {
 		code: "lex.unknown_char",
