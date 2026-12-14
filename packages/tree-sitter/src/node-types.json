@@ -416,8 +416,48 @@
         {
           "type": "row_separator",
           "named": true
+        },
+        {
+          "type": "use_op",
+          "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "use_op",
+    "named": true,
+    "fields": {
+      "at": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "coord",
+            "named": true
+          }
+        ]
+      },
+      "axis": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -426,6 +466,10 @@
   },
   {
     "type": "=",
+    "named": false
+  },
+  {
+    "type": "at",
     "named": false
   },
   {
@@ -488,6 +532,10 @@
   {
     "type": "transparent",
     "named": true
+  },
+  {
+    "type": "use",
+    "named": false
   },
   {
     "type": "{",

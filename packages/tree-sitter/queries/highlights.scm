@@ -8,6 +8,8 @@
   "line"
   "circle"
   "flip"
+  "use"
+  "at"
 ] @keyword
 
 "=" @operator
@@ -24,6 +26,9 @@
 
 ; Flip axis (h | v)
 (flip_op axis: (identifier) @constant.builtin)
+
+(use_op axis: (identifier) @constant.builtin)
+(use_op name: (identifier) @type)
 
 ; Cells / op values that reference a palette short
 (cell (identifier) @variable)

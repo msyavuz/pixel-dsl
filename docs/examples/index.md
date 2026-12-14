@@ -49,9 +49,18 @@ Every sprite below is a `.pix` file in [`examples/`](https://github.com/msyavuz/
   </figure>
 </div>
 
+## Walk cycle
+
+Both frames `use body at 0,0` and differ only in their legs; `walk` stamps the two frames side by side. See [`use`](/guide/shape-ops#use-name-at-x-y).
+
+<figure style="margin:1rem 0;">
+  <img src="/sprites/walk-cycle.png" alt="Two-frame walk cycle" style="image-rendering:pixelated;" />
+  <figcaption>walk-cycle · 32×16</figcaption>
+</figure>
+
 ## Source files
 
-All of these are written as **shape ops** — `fill`, `rect`, `line`, `circle`, `pixel` (and `flip`).
+All of these are written as **shape ops** — `fill`, `rect`, `line`, `circle`, `pixel` (and `flip`, `use`).
 
 | Example | Subject | Size |
 |---|---|---|
@@ -64,6 +73,7 @@ All of these are written as **shape ops** — `fill`, `rect`, `line`, `circle`, 
 | [`cat.pix`](https://github.com/msyavuz/pixel-dsl/blob/main/examples/cat.pix) | Cat | 32×32 |
 | [`spider.pix`](https://github.com/msyavuz/pixel-dsl/blob/main/examples/spider.pix) | Black widow | 32×32 |
 | [`pirate-skull.pix`](https://github.com/msyavuz/pixel-dsl/blob/main/examples/pirate-skull.pix) | Skull | 32×32 |
+| [`walk-cycle.pix`](https://github.com/msyavuz/pixel-dsl/blob/main/examples/walk-cycle.pix) | Two-frame walk cycle | 32×16 |
 | [`kraken.pix`](https://github.com/msyavuz/pixel-dsl/blob/main/examples/kraken.pix) | Kraken | 96×96 |
 | [`pirate-galleon.pix`](https://github.com/msyavuz/pixel-dsl/blob/main/examples/pirate-galleon.pix) | Pirate galleon | 96×72 |
 

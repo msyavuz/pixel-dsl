@@ -114,6 +114,7 @@ or `.`.
 | `line x0,y0 x1,y1 V` | 1px Bresenham line, any angle |
 | `circle cx,cy r V` | filled disc of radius `r` |
 | `flip h` / `flip v` | reflect the whole canvas (h: x→W-1-x, v: y→H-1-y) |
+| `use NAME at x,y [flip h\|v]` | stamp sprite NAME (any palette, declared anywhere) at offset x,y; clipped, transparent pixels skipped, flip applies to the stamp only (same line) |
 
 ```pix
 sprite hero 4x4 palette=nes {
@@ -131,6 +132,9 @@ Coordinates are 0-indexed; `(0,0)` is top-left, x→right, y→down.
   to the mirrored side and leaves the original blank. For a symmetric sprite,
   draw both halves explicitly — centered `circle`/`rect` shapes are already
   symmetric. Use `flip` only to turn a *finished* drawing around.
+- **`use` reuses sprites.** Draw shared parts (a body, an eye, a tile) as their
+  own sprite and `use NAME at x,y` them instead of repeating ops. Cycles and
+  unknown names are errors. `use` and `at` are keywords, not palette shorts.
 - **`.` erases.** As an op value, `.` paints transparency, so `circle 8,8 4 .`
   punches a hole. Carve rings/holes by drawing a solid shape then a smaller `.`.
 - **Order matters.** Later ops win. Background `fill` first, details last.
