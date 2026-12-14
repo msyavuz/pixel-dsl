@@ -4,7 +4,7 @@
  *
  * Mirrors the canonical chevrotain grammar in @pixel-dsl/core. Keep the two in
  * sync: top-level palette/sprite declarations, cell-grid or shape-op bodies,
- * and the `flip h|v` transform op.
+ * and the `flip h|v` / `mirror h|v` transform ops.
  */
 
 /// <reference types="tree-sitter-cli/dsl" />
@@ -65,6 +65,10 @@ module.exports = grammar({
 				$.line_op,
 				$.circle_op,
 				$.flip_op,
+				$.mirror_op,
+				$.outline_op,
+				$.ellipse_op,
+				$.ring_op,
 			),
 
 		fill_op: ($) => seq("fill", field("value", $._value)),
@@ -96,6 +100,34 @@ module.exports = grammar({
 			),
 
 		flip_op: ($) => seq("flip", field("axis", $.identifier)),
+
+		mirror_op: ($) => seq("mirror", field("axis", $.identifier)),
+
+		outline_op: ($) =>
+			seq(
+				"outline",
+				field("from", $.coord),
+				field("to", $.coord),
+				field("value", $._value),
+				optional(field("thickness", $.integer)),
+			),
+
+		ellipse_op: ($) =>
+			seq(
+				"ellipse",
+				field("center", $.coord),
+				field("radii", $.coord),
+				field("value", $._value),
+			),
+
+		ring_op: ($) =>
+			seq(
+				"ring",
+				field("center", $.coord),
+				field("radius", $.integer),
+				field("value", $._value),
+				optional(field("thickness", $.integer)),
+			),
 
 		coord: ($) => seq(field("x", $.integer), ",", field("y", $.integer)),
 

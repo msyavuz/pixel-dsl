@@ -77,3 +77,65 @@ sprite hero 2x2 {
       (identifier))
     (cell
       (transparent))))
+
+================================================================================
+Mirror, outline, ellipse and ring ops
+================================================================================
+
+sprite s 8x8 palette=p {
+  outline 0,0 7,7 k
+  outline 1,1 6,6 k 2
+  ellipse 4,4 3,2 k
+  ring 4,4 3 k
+  ring 4,4 3 k 2
+  mirror h
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (sprite_decl
+    name: (identifier)
+    size: (dimensions)
+    (palette_attr
+      palette: (identifier))
+    (outline_op
+      from: (coord
+        x: (integer)
+        y: (integer))
+      to: (coord
+        x: (integer)
+        y: (integer))
+      value: (identifier))
+    (outline_op
+      from: (coord
+        x: (integer)
+        y: (integer))
+      to: (coord
+        x: (integer)
+        y: (integer))
+      value: (identifier)
+      thickness: (integer))
+    (ellipse_op
+      center: (coord
+        x: (integer)
+        y: (integer))
+      radii: (coord
+        x: (integer)
+        y: (integer))
+      value: (identifier))
+    (ring_op
+      center: (coord
+        x: (integer)
+        y: (integer))
+      radius: (integer)
+      value: (identifier))
+    (ring_op
+      center: (coord
+        x: (integer)
+        y: (integer))
+      radius: (integer)
+      value: (identifier)
+      thickness: (integer))
+    (mirror_op
+      axis: (identifier))))

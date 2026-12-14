@@ -93,6 +93,50 @@
     }
   },
   {
+    "type": "ellipse_op",
+    "named": true,
+    "fields": {
+      "center": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "coord",
+            "named": true
+          }
+        ]
+      },
+      "radii": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "coord",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "hex_color",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "transparent",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "fill_op",
     "named": true,
     "fields": {
@@ -142,6 +186,76 @@
         "types": [
           {
             "type": "coord",
+            "named": true
+          }
+        ]
+      },
+      "to": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "coord",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "hex_color",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "transparent",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "mirror_op",
+    "named": true,
+    "fields": {
+      "axis": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "outline_op",
+    "named": true,
+    "fields": {
+      "from": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "coord",
+            "named": true
+          }
+        ]
+      },
+      "thickness": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "integer",
             "named": true
           }
         ]
@@ -333,6 +447,60 @@
     }
   },
   {
+    "type": "ring_op",
+    "named": true,
+    "fields": {
+      "center": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "coord",
+            "named": true
+          }
+        ]
+      },
+      "radius": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "integer",
+            "named": true
+          }
+        ]
+      },
+      "thickness": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "integer",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "hex_color",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "transparent",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "source_file",
     "named": true,
     "root": true,
@@ -390,6 +558,10 @@
           "named": true
         },
         {
+          "type": "ellipse_op",
+          "named": true
+        },
+        {
           "type": "fill_op",
           "named": true
         },
@@ -402,6 +574,14 @@
           "named": true
         },
         {
+          "type": "mirror_op",
+          "named": true
+        },
+        {
+          "type": "outline_op",
+          "named": true
+        },
+        {
           "type": "palette_attr",
           "named": true
         },
@@ -411,6 +591,10 @@
         },
         {
           "type": "rect_op",
+          "named": true
+        },
+        {
+          "type": "ring_op",
           "named": true
         },
         {
@@ -442,6 +626,10 @@
     "named": true
   },
   {
+    "type": "ellipse",
+    "named": false
+  },
+  {
     "type": "fill",
     "named": false
   },
@@ -466,6 +654,14 @@
     "named": false
   },
   {
+    "type": "mirror",
+    "named": false
+  },
+  {
+    "type": "outline",
+    "named": false
+  },
+  {
     "type": "palette",
     "named": false
   },
@@ -475,6 +671,10 @@
   },
   {
     "type": "rect",
+    "named": false
+  },
+  {
+    "type": "ring",
     "named": false
   },
   {
