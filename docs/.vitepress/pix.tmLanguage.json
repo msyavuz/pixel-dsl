@@ -15,7 +15,7 @@
 			"name": "comment.line.double-slash.pix"
 		},
 		"keyword": {
-			"match": "\\b(palette|sprite|fill|rect|pixel|line|circle|flip)\\b",
+			"match": "\\b(palette|sprite|fill|rect|pixel|line|circle|ellipse|outline|ring|flip|mirror)\\b",
 			"name": "keyword.control.pix"
 		},
 		"hex": {

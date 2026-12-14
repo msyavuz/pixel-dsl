@@ -25,11 +25,29 @@ export const KEYWORD_DOCS: Record<string, string> = {
 	pixel: "`pixel x,y V` — set a single pixel.",
 	line: "`line x0,y0 x1,y1 V` — Bresenham line, 1px thick.",
 	circle: "`circle cx,cy r V` — filled disc of radius `r`.",
+	mirror:
+		"`mirror h` / `mirror v` — make the canvas symmetric: copy the left half onto the right (`h`) or the top half onto the bottom (`v`), mirrored. An odd centre column/row stays.",
+	outline:
+		"`outline x0,y0 x1,y1 V [T]` — hollow rectangle, inclusive of both corners, edge thickness `T` (default 1).",
+	ellipse:
+		"`ellipse cx,cy rx,ry V` — filled ellipse; a pixel at offset (dx,dy) is in when `dx²·ry² + dy²·rx² <= rx²·ry²`.",
+	ring: "`ring cx,cy r V [T]` — hollow circle of radius `r`, thickness `T` (default 1).",
 	flip: "`flip h` / `flip v` — mirror everything drawn so far, left↔right (`h`) or top↔bottom (`v`).",
 };
 
 const TOP_KEYWORDS = ["palette", "sprite"];
-const OP_KEYWORDS = ["fill", "rect", "pixel", "line", "circle", "flip"];
+const OP_KEYWORDS = [
+	"fill",
+	"rect",
+	"pixel",
+	"line",
+	"circle",
+	"flip",
+	"mirror",
+	"outline",
+	"ellipse",
+	"ring",
+];
 
 function lineOf(text: string, line: number): string {
 	return text.split(/\r?\n/)[line] ?? "";

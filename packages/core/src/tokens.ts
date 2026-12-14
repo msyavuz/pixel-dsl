@@ -80,6 +80,30 @@ export const Flip = createToken({
 	longer_alt: Identifier,
 });
 
+export const Mirror = createToken({
+	name: "Mirror",
+	pattern: /mirror/,
+	longer_alt: Identifier,
+});
+
+export const Outline = createToken({
+	name: "Outline",
+	pattern: /outline/,
+	longer_alt: Identifier,
+});
+
+export const Ellipse = createToken({
+	name: "Ellipse",
+	pattern: /ellipse/,
+	longer_alt: Identifier,
+});
+
+export const Ring = createToken({
+	name: "Ring",
+	pattern: /ring/,
+	longer_alt: Identifier,
+});
+
 export const Dot = createToken({ name: "Dot", pattern: /\./ });
 
 export const Slash = createToken({ name: "Slash", pattern: /\// });
@@ -103,6 +127,10 @@ export const allTokens = [
 	Line,
 	Circle,
 	Flip,
+	Mirror,
+	Outline,
+	Ellipse,
+	Ring,
 	Identifier,
 	Dot,
 	Slash,

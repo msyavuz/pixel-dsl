@@ -35,7 +35,17 @@ export interface SpriteDecl {
 	loc: Location;
 }
 
-export type SpriteOp = FillOp | RectOp | PixelOp | LineOp | CircleOp | FlipOp;
+export type SpriteOp =
+	| FillOp
+	| RectOp
+	| PixelOp
+	| LineOp
+	| CircleOp
+	| FlipOp
+	| MirrorOp
+	| OutlineOp
+	| EllipseOp
+	| RingOp;
 
 export type OpValue = PaletteRef | HexValue | TransparentCell;
 
@@ -85,6 +95,43 @@ export interface CircleOp {
 export interface FlipOp {
 	type: "FlipOp";
 	axis: string;
+	loc: Location;
+}
+
+export interface MirrorOp {
+	type: "MirrorOp";
+	axis: string;
+	loc: Location;
+}
+
+export interface OutlineOp {
+	type: "OutlineOp";
+	x0: number;
+	y0: number;
+	x1: number;
+	y1: number;
+	value: OpValue;
+	thickness: number;
+	loc: Location;
+}
+
+export interface EllipseOp {
+	type: "EllipseOp";
+	cx: number;
+	cy: number;
+	rx: number;
+	ry: number;
+	value: OpValue;
+	loc: Location;
+}
+
+export interface RingOp {
+	type: "RingOp";
+	cx: number;
+	cy: number;
+	r: number;
+	value: OpValue;
+	thickness: number;
 	loc: Location;
 }
 

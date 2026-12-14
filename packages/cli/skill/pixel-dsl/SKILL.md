@@ -113,7 +113,11 @@ or `.`.
 | `pixel x,y V` | single pixel |
 | `line x0,y0 x1,y1 V` | 1px Bresenham line, any angle |
 | `circle cx,cy r V` | filled disc of radius `r` |
-| `flip h` / `flip v` | reflect the whole canvas (h: x→W-1-x, v: y→H-1-y) |
+| `ellipse cx,cy rx,ry V` | filled ellipse; `circle` is `rx=ry` |
+| `outline x0,y0 x1,y1 V [T]` | hollow rectangle, border thickness `T` (default 1) |
+| `ring cx,cy r V [T]` | hollow circle, thickness `T` (default 1) |
+| `mirror h` / `mirror v` | copy left half onto right (h) / top half onto bottom (v), mirrored; odd centre stays |
+| `flip h` / `flip v` | swap the whole canvas (h: x→W-1-x, v: y→H-1-y); re-orients only |
 
 ```pix
 sprite hero 4x4 palette=nes {
@@ -127,12 +131,13 @@ Coordinates are 0-indexed; `(0,0)` is top-left, x→right, y→down.
 
 ## Key rules that trip people up
 
-- **`flip` re-orients, it does not symmetrize.** It moves everything drawn so far
-  to the mirrored side and leaves the original blank. For a symmetric sprite,
-  draw both halves explicitly — centered `circle`/`rect` shapes are already
-  symmetric. Use `flip` only to turn a *finished* drawing around.
+- **For symmetry, draw one half and use `mirror h`** (or `mirror v`). `flip` only
+  turns a finished drawing around; it does not symmetrize.
+- **Hollow shapes: use `ring` and `outline`** rather than carving with `.`.
 - **`.` erases.** As an op value, `.` paints transparency, so `circle 8,8 4 .`
-  punches a hole. Carve rings/holes by drawing a solid shape then a smaller `.`.
+  punches a hole.
+- **Reserved words:** `palette sprite fill rect pixel line circle ellipse outline
+  ring flip mirror` cannot be used as sprite, palette or color names.
 - **Order matters.** Later ops win. Background `fill` first, details last.
 - **Transparency is the default.** The base is clear and output is RGBA, so
   `fill .` is optional — unpainted pixels stay see-through.
@@ -141,17 +146,18 @@ Coordinates are 0-indexed; `(0,0)` is top-left, x→right, y→down.
 - **Prefer ops over grids.** A 64×40 sprite is ~2560 fragile cell tokens vs ~70
   ops. Ops are far more reliable to write and edit.
 
-## Worked example: a ring (carve with `.`)
+## Worked example: a symmetric badge
 
 ```pix
-sprite ring 16x16 {
-  circle 8,8 7 #2a9d8f   // solid disc
-  circle 8,8 4 .         // punch a transparent hole → a ring
+sprite badge 16x16 {
+  ring 8,8 7 #2a9d8f 2   // 2px circle
+  rect 2,7 5,8 #f4b41b   // draw the left half only...
+  mirror h               // ...and copy it onto the right
 }
 ```
 
 ```bash
-pixel-dsl build ring.pix -o /tmp/ring.png --scale 16   # then view /tmp/ring.png
+pixel-dsl build badge.pix -o /tmp/badge.png --scale 16   # then view /tmp/badge.png
 ```
 
 ## Library (@pixel-dsl/core)

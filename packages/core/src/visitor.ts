@@ -2,16 +2,20 @@ import type { CstNode, IToken } from "chevrotain";
 import type {
 	Cell,
 	CircleOp,
+	EllipseOp,
 	FillOp,
 	FlipOp,
 	LineOp,
 	Location,
+	MirrorOp,
 	OpValue,
+	OutlineOp,
 	PaletteDecl,
 	PaletteEntry,
 	PixelOp,
 	Program,
 	RectOp,
+	RingOp,
 	SpriteDecl,
 	SpriteOp,
 } from "./ast.js";
@@ -118,6 +122,10 @@ class PixelAstBuilder extends BaseVisitor {
 		lineOp?: CstNode[];
 		circleOp?: CstNode[];
 		flipOp?: CstNode[];
+		mirrorOp?: CstNode[];
+		outlineOp?: CstNode[];
+		ellipseOp?: CstNode[];
+		ringOp?: CstNode[];
 	}): SpriteOp {
 		const node =
 			ctx.fillOp?.[0] ??
@@ -125,7 +133,11 @@ class PixelAstBuilder extends BaseVisitor {
 			ctx.pixelOp?.[0] ??
 			ctx.lineOp?.[0] ??
 			ctx.circleOp?.[0] ??
-			ctx.flipOp?.[0];
+			ctx.flipOp?.[0] ??
+			ctx.mirrorOp?.[0] ??
+			ctx.outlineOp?.[0] ??
+			ctx.ellipseOp?.[0] ??
+			ctx.ringOp?.[0];
 		if (!node) throw new Error("op: parser guarantees one of the op kinds");
 		return this.visit(node) as SpriteOp;
 	}
@@ -239,6 +251,77 @@ class PixelAstBuilder extends BaseVisitor {
 			type: "FlipOp",
 			axis: ctx.axis[0].image,
 			loc: locOf(ctx.Flip[0]),
+		};
+	}
+
+	mirrorOp(ctx: { Mirror: IToken[]; axis: IToken[] }): MirrorOp {
+		return {
+			type: "MirrorOp",
+			axis: ctx.axis[0].image,
+			loc: locOf(ctx.Mirror[0]),
+		};
+	}
+
+	outlineOp(ctx: {
+		Outline: IToken[];
+		from: CstNode[];
+		to: CstNode[];
+		opValue: CstNode[];
+		thickness?: IToken[];
+	}): OutlineOp {
+		const from = this.visit(ctx.from[0]) as { x: number; y: number };
+		const to = this.visit(ctx.to[0]) as { x: number; y: number };
+		return {
+			type: "OutlineOp",
+			x0: from.x,
+			y0: from.y,
+			x1: to.x,
+			y1: to.y,
+			value: this.visit(ctx.opValue[0]) as OpValue,
+			thickness: ctx.thickness
+				? Number.parseInt(ctx.thickness[0].image, 10)
+				: 1,
+			loc: locOf(ctx.Outline[0]),
+		};
+	}
+
+	ellipseOp(ctx: {
+		Ellipse: IToken[];
+		center: CstNode[];
+		radii: CstNode[];
+		opValue: CstNode[];
+	}): EllipseOp {
+		const center = this.visit(ctx.center[0]) as { x: number; y: number };
+		const radii = this.visit(ctx.radii[0]) as { x: number; y: number };
+		return {
+			type: "EllipseOp",
+			cx: center.x,
+			cy: center.y,
+			rx: radii.x,
+			ry: radii.y,
+			value: this.visit(ctx.opValue[0]) as OpValue,
+			loc: locOf(ctx.Ellipse[0]),
+		};
+	}
+
+	ringOp(ctx: {
+		Ring: IToken[];
+		center: CstNode[];
+		radius: IToken[];
+		opValue: CstNode[];
+		thickness?: IToken[];
+	}): RingOp {
+		const center = this.visit(ctx.center[0]) as { x: number; y: number };
+		return {
+			type: "RingOp",
+			cx: center.x,
+			cy: center.y,
+			r: Number.parseInt(ctx.radius[0].image, 10),
+			value: this.visit(ctx.opValue[0]) as OpValue,
+			thickness: ctx.thickness
+				? Number.parseInt(ctx.thickness[0].image, 10)
+				: 1,
+			loc: locOf(ctx.Ring[0]),
 		};
 	}
 }

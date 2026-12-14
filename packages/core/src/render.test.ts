@@ -29,6 +29,15 @@ describe("render", () => {
 		expect(actual.data).toEqual(golden.data);
 	});
 
+	it("renders shapes-16x16 to match the golden PNG (pixel-compare)", () => {
+		const ast = programOf(loadFixture("shapes-16x16.pix"));
+		const actual = decodePNG(render(ast));
+		const golden = decodePNG("golden/shapes-16x16.png");
+		expect(actual.width).toBe(golden.width);
+		expect(actual.height).toBe(golden.height);
+		expect(actual.data).toEqual(golden.data);
+	});
+
 	it("upscales with nearest-neighbor at scale=4", () => {
 		const ast = programOf(loadFixture("check-2x2.pix"));
 		const actual = decodePNG(render(ast, { scale: 4 }));

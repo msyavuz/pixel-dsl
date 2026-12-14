@@ -208,6 +208,22 @@
         {
           "type": "SYMBOL",
           "name": "flip_op"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "mirror_op"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "outline_op"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "ellipse_op"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "ring_op"
         }
       ]
     },
@@ -366,6 +382,154 @@
             "type": "SYMBOL",
             "name": "identifier"
           }
+        }
+      ]
+    },
+    "mirror_op": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "mirror"
+        },
+        {
+          "type": "FIELD",
+          "name": "axis",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          }
+        }
+      ]
+    },
+    "outline_op": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "outline"
+        },
+        {
+          "type": "FIELD",
+          "name": "from",
+          "content": {
+            "type": "SYMBOL",
+            "name": "coord"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "to",
+          "content": {
+            "type": "SYMBOL",
+            "name": "coord"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "value",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_value"
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "thickness",
+              "content": {
+                "type": "SYMBOL",
+                "name": "integer"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
+    },
+    "ellipse_op": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "ellipse"
+        },
+        {
+          "type": "FIELD",
+          "name": "center",
+          "content": {
+            "type": "SYMBOL",
+            "name": "coord"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "radii",
+          "content": {
+            "type": "SYMBOL",
+            "name": "coord"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "value",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_value"
+          }
+        }
+      ]
+    },
+    "ring_op": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "ring"
+        },
+        {
+          "type": "FIELD",
+          "name": "center",
+          "content": {
+            "type": "SYMBOL",
+            "name": "coord"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "radius",
+          "content": {
+            "type": "SYMBOL",
+            "name": "integer"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "value",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_value"
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "thickness",
+              "content": {
+                "type": "SYMBOL",
+                "name": "integer"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },

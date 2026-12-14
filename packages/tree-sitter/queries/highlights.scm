@@ -8,6 +8,10 @@
   "line"
   "circle"
   "flip"
+  "mirror"
+  "outline"
+  "ellipse"
+  "ring"
 ] @keyword
 
 "=" @operator
@@ -22,8 +26,9 @@
 (palette_entry long: (identifier) @variable)
 (palette_entry short: (identifier) @constant)
 
-; Flip axis (h | v)
+; Flip / mirror axis (h | v)
 (flip_op axis: (identifier) @constant.builtin)
+(mirror_op axis: (identifier) @constant.builtin)
 
 ; Cells / op values that reference a palette short
 (cell (identifier) @variable)
@@ -32,6 +37,9 @@
 (pixel_op value: (identifier) @variable)
 (line_op value: (identifier) @variable)
 (circle_op value: (identifier) @variable)
+(outline_op value: (identifier) @variable)
+(ellipse_op value: (identifier) @variable)
+(ring_op value: (identifier) @variable)
 
 ; Literals
 (hex_color) @string.special

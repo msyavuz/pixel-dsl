@@ -44,6 +44,21 @@ describe("computeHover", () => {
 		expect(value).toContain("fill");
 	});
 
+	it("documents the new shape ops on hover", () => {
+		for (const kw of [
+			"mirror h",
+			"outline 0,0 1,1 k",
+			"ellipse 1,1 1,1 k",
+			"ring 1,1 1 k",
+		]) {
+			const text = `sprite x 4x4 { ${kw} }`;
+			const hover = computeHover(text, { line: 0, character: 16 });
+			expect((hover?.contents as { value: string }).value).toContain(
+				kw.split(" ")[0],
+			);
+		}
+	});
+
 	it("returns null over a non-keyword", () => {
 		const text = "sprite x 2x2 { fill k }";
 		// column 20 is the palette short `k`, not a keyword.
@@ -57,6 +72,15 @@ describe("computeCompletions", () => {
 		const flip = items.find((i) => i.label === "flip");
 		expect(flip).toBeDefined();
 		expect(flip?.kind).toBe(CompletionItemKind.Keyword);
+	});
+
+	it("offers the mirror, outline, ellipse and ring keywords", () => {
+		const items = computeCompletions("", { line: 0, character: 0 });
+		for (const label of ["mirror", "outline", "ellipse", "ring"]) {
+			expect(items.find((i) => i.label === label)?.kind).toBe(
+				CompletionItemKind.Keyword,
+			);
+		}
 	});
 
 	it("offers palette shorts declared in the document", () => {

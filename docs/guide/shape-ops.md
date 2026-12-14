@@ -59,11 +59,59 @@ sprite sun 32x32 {
 }
 ```
 
+## `ellipse CX,CY RX,RY V`
+
+Filled ellipse centred on pixel `(CX,CY)` with horizontal radius `RX` and vertical radius `RY`. `circle` is sugar for `ellipse` with `RX = RY`.
+
+A pixel at offset `(dx,dy)` from the centre is painted when `dx²·RY² + dy²·RX² <= RX²·RY²` (integer arithmetic, boundary inclusive). With `RX = RY = r` this is `dx² + dy² <= r²`, the `circle` rule. A radius of `0` on one axis gives a line, on both a single pixel.
+
+```pix
+sprite egg 16x16 {
+  ellipse 8,8 5,7 #f4e4bc
+}
+```
+
+## `outline X,Y X,Y V [T]`
+
+Hollow rectangle: the border of the `rect` with the same corners (inclusive, corners may be given in any order). `T` is the border thickness in pixels, default 1. If `T` is big enough that nothing is left inside, the whole rect is filled. `T` must be at least 1.
+
+```pix
+sprite frame 16x16 {
+  outline 0,0 15,15 #fff       // 1px border
+  outline 3,3 12,12 #f00 2     // 2px border
+}
+```
+
+## `ring CX,CY R V [T]`
+
+Hollow circle: the `circle CX,CY R` disc without its inner part. `T` is the thickness, default 1. A pixel is painted when `dx² + dy² <= R²` and `dx² + dy² > (R-T)²`; if `T >= R` the result is the filled disc. `T` must be at least 1. Unlike carving with `.`, a ring only paints its own pixels and leaves whatever is underneath inside it.
+
+```pix
+sprite halo 16x16 {
+  fill #102030
+  ring 8,8 7 #ffd700 2
+}
+```
+
+## `mirror h` / `mirror v`
+
+Make the canvas symmetric. `mirror h` copies the **left half onto the right half**, mirrored: for every `x < floor(W/2)`, pixel `(x,y)` is copied to `(W-1-x,y)`. `mirror v` does the same top → bottom. On an odd size the centre column (row) is left as is. The right (bottom) half is overwritten, including with transparent pixels. The axis must be `h` or `v`.
+
+Draw one half, then `mirror`:
+
+```pix
+sprite wing 16x8 {
+  rect 1,2 6,4 #c0392b
+  pixel 3,1 #f1c40f
+  mirror h
+}
+```
+
 ## `flip h` / `flip v`
 
-Reflect the **entire canvas** in place, at the point the op runs. `flip h` mirrors left↔right (`x → W-1-x`); `flip v` mirrors top↔bottom (`y → H-1-y`). The axis must be `h` or `v`.
+Reflect the **entire canvas** in place, at the point the op runs. `flip h` swaps left↔right (`x → W-1-x`); `flip v` swaps top↔bottom (`y → H-1-y`). The axis must be `h` or `v`.
 
-Because it reflects everything drawn so far, `flip` is for **re-orienting** a finished sprite — not for building symmetry. Drawing one half and `flip h` *moves* that half to the other side and leaves the original side blank. For a symmetric sprite, draw both sides instead (centered `circle`/`rect` shapes are already symmetric).
+`flip` *moves* everything, so it re-orients a finished sprite; it does not make it symmetric. To symmetrize, use [`mirror`](#mirror-h-mirror-v).
 
 ```pix
 sprite arrow 8x8 {
@@ -71,7 +119,7 @@ sprite arrow 8x8 {
   line 1,4 6,4 #fff   // shaft
   line 3,1 6,4 #fff   // upper barb
   line 3,7 6,4 #fff   // lower barb — arrow pointing right
-  flip h              // whole canvas mirrored → now points left
+  flip h              // whole canvas swapped → now points left
 }
 ```
 
@@ -80,14 +128,16 @@ sprite arrow 8x8 {
 The canvas starts **fully transparent** and the PNG is written as RGBA, so anything you don't paint stays see-through. Three ways to work with it:
 
 - **Leave it unpainted.** In ops mode the base is already clear, so `fill .` is optional — it's just an explicit way to say "transparent background." Paint your shapes and the surrounding pixels stay transparent.
-- **`.` is the transparent value.** As a cell it's a clear pixel; as an op value it *erases* a region back to transparent — handy for carving shapes:
+- **`.` is the transparent value.** As a cell it's a clear pixel; as an op value it *erases* a region back to transparent — handy for carving holes:
 
   ```pix
-  sprite ring 16x16 {
+  sprite donut 16x16 {
     circle 8,8 7 #2a9d8f   // solid disc
-    circle 8,8 4 .         // punch a transparent hole → a ring
+    circle 8,8 4 .         // punch a transparent hole
   }
   ```
+
+  For a plain hollow circle or rectangle, use `ring` / `outline` instead.
 
 - **Alpha in hex** — `#rgba` or `#rrggbbaa`. `#00000000` is fully transparent; partial alpha tints what's beneath:
 
