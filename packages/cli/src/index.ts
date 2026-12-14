@@ -2,6 +2,9 @@
 import { readFileSync, watch } from "node:fs";
 import { Command } from "commander";
 import { type BuildArgs, runBuild } from "./build.js";
+import { runFmt } from "./fmt.js";
+import { formatDiagnostics } from "./format.js";
+import { formatInfo, inspect } from "./info.js";
 import {
 	installSkill,
 	readBundledSkill,
@@ -59,6 +62,33 @@ program
 			process.exit(ok ? 0 : 1);
 		},
 	);
+
+program
+	.command("fmt")
+	.description("Rewrite .pix files in canonical format.")
+	.argument("<files...>", ".pix files to format")
+	.option("--check", "write nothing; exit 1 if any file would change")
+	.action((files: string[], opts: { check?: boolean }) => {
+		const { ok } = runFmt({ files, check: opts.check });
+		process.exit(ok ? 0 : 1);
+	});
+
+program
+	.command("info")
+	.description("List the palettes and sprites in a .pix file.")
+	.argument("<file>", "input .pix file")
+	.option("--json", "print machine-readable JSON")
+	.action((file: string, opts: { json?: boolean }) => {
+		const { info, errors } = inspect(readFileSync(file, "utf8"));
+		if (!info) {
+			process.stderr.write(`${formatDiagnostics(errors, file)}\n`);
+			process.exit(1);
+		}
+		process.stdout.write(
+			`${opts.json ? JSON.stringify(info, null, 2) : formatInfo(info)}\n`,
+		);
+		process.exit(0);
+	});
 
 const targetList = Object.values(TARGETS)
 	.map((t) => `${t.id} (${t.label})`)

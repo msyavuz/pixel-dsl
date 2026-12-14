@@ -31,6 +31,14 @@ pixel-dsl build sheet.pix --sprite enemy -o enemy.png --scale 4
 pixel-dsl build hero.pix -o hero.png --scale 16 --watch
 ```
 
+### Format and inspect
+
+```bash
+pixel-dsl fmt hero.pix            # rewrite in canonical format
+pixel-dsl fmt *.pix --check       # CI: exit 1 if anything would change
+pixel-dsl info hero.pix [--json]  # palettes, sprites, colours, bounding boxes
+```
+
 ### Exit codes
 
 | Code | Meaning |

@@ -75,7 +75,14 @@ Where `V` is the same value form as a cell (`identifier`, `#hex`, or `.`). The b
 
 ## Comments
 
-`// ...` to end of line.
+`// ...` to end of line. `pixel-dsl fmt` preserves them.
+
+## Canonical format
+
+`pixel-dsl fmt` rewrites files to one canonical layout: 2-space indent, one blank
+line between declarations, palette entries aligned as `LONG SHORT #HEX`, cell grids
+re-wrapped to exactly W cells per line (the `/` row separator is dropped, since it
+carries no meaning), and one op per line. Source order and comments are kept.
 
 ## Diagnostics
 
