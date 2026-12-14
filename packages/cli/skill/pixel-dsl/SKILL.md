@@ -102,8 +102,8 @@ sprite hero 4x4 palette=nes {
 
 ### Body, option B: shape ops (preferred)
 
-Ops paint in order onto a fully transparent base; later ops overwrite earlier
-ones; out-of-bounds coords are silently clipped. `V` is a value: `SHORT`, `#hex`,
+Ops paint in order onto a fully transparent base; later opaque ops overwrite earlier
+ones (partial alpha blends over them); out-of-bounds coords are silently clipped. `V` is a value: `SHORT`, `#hex`,
 or `.`.
 
 | Op | Effect |
@@ -136,8 +136,9 @@ Coordinates are 0-indexed; `(0,0)` is top-left, x→right, y→down.
 - **Order matters.** Later ops win. Background `fill` first, details last.
 - **Transparency is the default.** The base is clear and output is RGBA, so
   `fill .` is optional — unpainted pixels stay see-through.
-- **Alpha works in hex.** `#00000000` is clear; partial alpha tints what's below
-  (`rect 0,0 15,15 #00000080` = 50% black wash).
+- **Alpha works in hex.** `#00000000` is clear; partial alpha blends (source-over)
+  onto what's below (`rect 0,0 15,15 #00000080` = 50% black wash). Only `.` erases;
+  `#00000000` is a no-op.
 - **Prefer ops over grids.** A 64×40 sprite is ~2560 fragile cell tokens vs ~70
   ops. Ops are far more reliable to write and edit.
 

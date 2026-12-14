@@ -33,6 +33,24 @@ export class RenderError extends Error {
 
 const TRANSPARENT: Rgba = { r: 0, g: 0, b: 0, a: 0 };
 
+function blend(dst: Rgba, src: Rgba): Rgba {
+	const sa = src.a;
+	if (sa === 255) return src;
+	if (sa === 0) return dst;
+	const da = dst.a;
+	const inv = 255 - sa;
+	const outA = sa + Math.floor((da * inv + 127) / 255);
+	const den = 255 * outA;
+	const ch = (sc: number, dc: number) =>
+		Math.floor((2 * (sc * sa * 255 + dc * da * inv) + den) / (2 * den));
+	return {
+		r: ch(src.r, dst.r),
+		g: ch(src.g, dst.g),
+		b: ch(src.b, dst.b),
+		a: outA,
+	};
+}
+
 function findSprite(program: Program, name?: string): SpriteDecl {
 	if (name) {
 		const found = program.sprites.find((s) => s.name === name);
@@ -142,15 +160,19 @@ function applyOp(
 	height: number,
 	op: SpriteOp,
 	color: Rgba,
+	erase: boolean,
 	sprite: SpriteDecl,
 ) {
+	const paint = (i: number) => {
+		pixels[i] = erase ? TRANSPARENT : blend(pixels[i], color);
+	};
 	const setPx = (x: number, y: number) => {
 		if (x < 0 || y < 0 || x >= width || y >= height) return;
-		pixels[y * width + x] = color;
+		paint(y * width + x);
 	};
 	switch (op.type) {
 		case "FillOp":
-			for (let i = 0; i < pixels.length; i++) pixels[i] = color;
+			for (let i = 0; i < pixels.length; i++) paint(i);
 			return;
 		case "PixelOp":
 			setPx(op.x, op.y);
@@ -283,7 +305,15 @@ function renderOps(
 			continue;
 		}
 		const color = resolveOpValue(op.value, palette, sprite.name);
-		applyOp(pixels, sprite.width, sprite.height, op, color, sprite);
+		applyOp(
+			pixels,
+			sprite.width,
+			sprite.height,
+			op,
+			color,
+			op.value.type === "TransparentCell",
+			sprite,
+		);
 	}
 	return pixels;
 }
