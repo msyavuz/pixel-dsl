@@ -22,6 +22,7 @@
 		"dev:playground": "pnpm --filter @pixel-dsl/playground dev",
 		"dev:docs": "pnpm --filter @pixel-dsl/docs dev",
 		"check:license": "node scripts/check-license.mjs",
+		"check:docs": "tsx scripts/check-docs.ts",
 		"changeset": "changeset",
 		"version-packages": "changeset version",
 		"release": "pnpm -r build && changeset publish"

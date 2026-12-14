@@ -73,6 +73,7 @@ The same Jolly Roger flag, two ways:
 
 ### Cell grid (192 tokens)
 
+<!-- check-docs: skip grid is elided ("... etc, 12 rows") -->
 ```pix
 sprite jolly 16x12 palette=flag {
   k k k k k k k k k k k k k k k k

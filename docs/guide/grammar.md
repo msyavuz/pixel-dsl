@@ -8,6 +8,7 @@ A program is a sequence of palette declarations and sprite declarations. They ca
 
 ## Palette declaration
 
+<!-- check-docs: skip syntax template with placeholders -->
 ```pix
 palette NAME {
   LONG SHORT #HEX
@@ -25,6 +26,7 @@ Duplicate `SHORT` or `LONG` within a palette is an error; so is an invalid hex l
 
 ## Sprite declaration
 
+<!-- check-docs: skip syntax template with placeholders -->
 ```pix
 sprite NAME WxH [palette=PNAME] {
   <body>
@@ -53,6 +55,7 @@ Optional `/` between cells is treated as a row separator and ignored.
 
 Painted in order on a transparent base. Later ops overwrite earlier ones. Coordinates out of bounds are silently clipped.
 
+<!-- check-docs: skip op syntax summary, not a real program -->
 ```pix
 fill V
 rect X,Y X,Y V

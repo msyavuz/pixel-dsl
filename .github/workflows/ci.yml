@@ -37,3 +37,6 @@ jobs:
 
       - name: Build
         run: pnpm -r build
+
+      - name: Check docs
+        run: pnpm check:docs
