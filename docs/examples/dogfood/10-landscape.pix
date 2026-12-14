@@ -1,0 +1,124 @@
+palette p {
+  s0 a #0b1d51
+  s1 b #1a2f6e
+  s2 c #2c4a8f
+  s3 d #3f67ae
+  s4 e #5b87c9
+  s5 f #86a8d6
+  s6 g #f4a261
+  s7 h #f7c59f
+  sun y #ffe8a3
+  far i #5b6c9c
+  near j #3b4a6b
+  hill k #2d6a4f
+  hillb l #1b4332
+  grass m #40916c
+  trunk n #4a2e15
+  pine o #14532d
+  lake q #2c6e91
+  lakeh r #8ecae6
+  snow t #f1f5f9
+}
+
+sprite landscape 64x40 palette=p {
+  rect 0,0 63,3 a
+  rect 0,4 63,7 b
+  rect 0,8 63,11 c
+  rect 0,12 63,15 d
+  rect 0,16 63,19 e
+  rect 0,20 63,23 f
+  rect 0,24 63,27 h
+  rect 0,28 63,31 g
+  circle 44,26 8 y
+  circle 44,26 5 #fffbe6
+  rect 12,12 12,12 i
+  rect 11,13 13,13 i
+  rect 10,14 14,14 i
+  rect 9,15 15,15 i
+  rect 8,16 16,16 i
+  rect 7,17 17,17 i
+  rect 6,18 18,18 i
+  rect 5,19 19,19 i
+  rect 4,20 20,20 i
+  rect 3,21 21,21 i
+  rect 2,22 22,22 i
+  rect 1,23 23,23 i
+  rect 0,24 24,24 i
+  rect 0,25 25,25 i
+  rect 0,26 26,26 i
+  rect 0,27 27,27 i
+  rect 0,28 28,28 i
+  rect 0,29 29,29 i
+  rect 0,30 30,30 i
+  rect 0,31 31,31 i
+  rect 30,16 30,16 i
+  rect 29,17 31,17 i
+  rect 28,18 32,18 i
+  rect 27,19 33,19 i
+  rect 26,20 34,20 i
+  rect 25,21 35,21 i
+  rect 24,22 36,22 i
+  rect 23,23 37,23 i
+  rect 22,24 38,24 i
+  rect 21,25 39,25 i
+  rect 20,26 40,26 i
+  rect 19,27 41,27 i
+  rect 18,28 42,28 i
+  rect 17,29 43,29 i
+  rect 16,30 44,30 i
+  rect 15,31 45,31 i
+  rect 52,20 52,20 i
+  rect 51,21 53,21 i
+  rect 50,22 54,22 i
+  rect 49,23 55,23 i
+  rect 48,24 56,24 i
+  rect 47,25 57,25 i
+  rect 46,26 58,26 i
+  rect 45,27 59,27 i
+  rect 44,28 60,28 i
+  rect 43,29 61,29 i
+  rect 42,30 62,30 i
+  rect 41,31 63,31 i
+  rect 12,12 12,12 t
+  rect 11,13 13,13 t
+  rect 10,14 14,14 t
+  rect 9,15 15,15 t
+  rect 22,22 22,22 j
+  rect 21,23 23,23 j
+  rect 20,24 24,24 j
+  rect 19,25 25,25 j
+  rect 18,26 26,26 j
+  rect 17,27 27,27 j
+  rect 16,28 28,28 j
+  rect 15,29 29,29 j
+  rect 14,30 30,30 j
+  rect 13,31 31,31 j
+  rect 12,32 32,32 j
+  rect 11,33 33,33 j
+  rect 10,34 34,34 j
+  rect 42,24 42,24 j
+  rect 41,25 43,25 j
+  rect 40,26 44,26 j
+  rect 39,27 45,27 j
+  rect 38,28 46,28 j
+  rect 37,29 47,29 j
+  rect 36,30 48,30 j
+  rect 35,31 49,31 j
+  rect 34,32 50,32 j
+  rect 33,33 51,33 j
+  rect 32,34 52,34 j
+  rect 0,32 63,34 k
+  rect 0,35 63,37 l
+  rect 0,38 63,39 m
+  rect 20,34 43,38 q
+  rect 22,35 28,35 r
+  rect 33,37 39,37 r
+  rect 6,31 6,37 n
+  rect 5,25 7,29 o
+  rect 4,27 8,31 o
+  rect 3,30 9,33 o
+  rect 54,28 54,36 n
+  rect 53,22 55,26 o
+  rect 52,24 56,28 o
+  rect 51,27 57,31 o
+}

@@ -1,0 +1,28 @@
+palette p {
+  trunk t #6b4423
+  bark b #4a2e15
+  dark d #1f6b2e
+  mid m #2f9e44
+  light l #69db7c
+}
+
+sprite tree 32x32 palette=p {
+  rect 14,22 17,31 t
+  rect 14,22 14,31 b
+  rect 12,30 19,31 b
+  rect 13,29 13,29 b
+  rect 18,29 18,29 b
+
+  rect 9,15 22,21 d
+  rect 6,17 25,21 d
+  rect 4,19 27,22 d
+  rect 10,9 21,15 m
+  rect 7,11 24,15 m
+  rect 5,13 26,17 m
+  rect 13,3 18,9 l
+  rect 10,5 21,9 l
+  rect 8,7 23,11 l
+  rect 12,5 15,7 #b2f2bb
+  rect 9,16 12,18 l
+  rect 20,21 25,22 #144d20
+}

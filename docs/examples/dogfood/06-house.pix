@@ -1,0 +1,34 @@
+palette p {
+  wall w #e9d8a6
+  roof r #9b2226
+  roofd d #6a1519
+  door o #5c3d2e
+  knob k #ffd166
+  glass g #8ecae6
+  frame f #ffffff
+  stone s #6c757d
+}
+
+sprite house 24x24 palette=p {
+  rect 3,11 20,22 w
+  rect 2,23 21,23 s
+
+  rect 11,1 12,1 r
+  rect 9,2 14,2 r
+  rect 7,3 16,3 r
+  rect 5,4 18,4 r
+  rect 3,5 20,5 r
+  rect 1,6 22,6 r
+  rect 0,7 23,10 r
+  rect 0,10 23,10 d
+
+  rect 10,15 13,22 o
+  pixel 12,19 k
+
+  rect 4,13 8,17 f
+  rect 5,14 7,16 g
+  rect 6,14 6,16 f
+  rect 15,13 19,17 f
+  rect 16,14 18,16 g
+  rect 17,14 17,16 f
+}
