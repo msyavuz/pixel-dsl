@@ -28,6 +28,9 @@
 	},
 	"keywords": [],
 	"license": "MIT",
+	"engines": {
+		"node": ">=22"
+	},
 	"packageManager": "pnpm@11.1.1",
 	"dependencies": {
 		"tsx": "^4.21.0"
