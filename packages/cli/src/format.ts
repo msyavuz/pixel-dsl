@@ -14,3 +14,30 @@ export function formatDiagnostics(
 ): string {
 	return diagnostics.map((d) => formatDiagnostic(d, file)).join("\n");
 }
+
+export function formatDiagnosticJson(d: Diagnostic, file: string): string {
+	return JSON.stringify({
+		file,
+		line: d.loc.line,
+		col: d.loc.col,
+		severity: d.severity,
+		code: d.code,
+		message: d.message,
+		hint: d.hint ?? null,
+	});
+}
+
+export function emitDiagnostics(
+	diagnostics: Diagnostic[],
+	file: string,
+	json: boolean,
+): void {
+	if (diagnostics.length === 0) return;
+	if (json) {
+		for (const d of diagnostics) {
+			process.stdout.write(`${formatDiagnosticJson(d, file)}\n`);
+		}
+	} else {
+		process.stderr.write(`${formatDiagnostics(diagnostics, file)}\n`);
+	}
+}

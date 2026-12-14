@@ -43,7 +43,9 @@ sprite flag 16x12 palette=nes {
 
 ```bash
 npm install -g @pixel-dsl/cli
+pixel-dsl check hero.pix                       # validate, write nothing (add --json for NDJSON)
 pixel-dsl build hero.pix -o hero.png --scale 16
+pixel-dsl build sheet.pix --all -o sprites/    # every sprite -> sprites/<name>.png
 ```
 
 ### Use with a coding agent
