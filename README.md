@@ -29,7 +29,7 @@ sprite flag 16x12 palette=nes {
 ## Why
 
 - **Deterministic** — identical source → identical pixels, every time.
-- **LLM-friendly** — compact shape ops (`fill`, `rect`, `line`, `circle`, `pixel`, `flip`) compose reliably where raw cell grids drift on token alignment.
+- **LLM-friendly** — compact shape ops (`fill`, `rect`, `line`, `circle`, `pixel`, `ellipse`, `outline`, `ring`, `flip`, `mirror`) compose reliably where raw cell grids drift on token alignment.
 - **Minimal stack** — one TypeScript codebase, runs in Node (CLI) and the browser (playground).
 
 ## Packages

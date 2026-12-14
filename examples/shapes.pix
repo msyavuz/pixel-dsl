@@ -1,0 +1,18 @@
+// Tour of outline, ellipse, ring and mirror. Only the left half is drawn;
+// `mirror h` copies it onto the right.
+palette tour {
+  night n #1a1c2c
+  gold  g #f4b41b
+  teal  t #38b764
+  sky   s #41a6f6
+}
+
+sprite shapes 24x16 palette=tour {
+  fill n
+  outline 0,0 23,15 s
+  outline 2,2 9,6 t 2
+  ellipse 6,11 4,2 g
+  ring 5,5 3 g
+  pixel 3,12 n
+  mirror h
+}

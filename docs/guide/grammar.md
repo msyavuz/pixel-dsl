@@ -59,7 +59,11 @@ rect X,Y X,Y V
 pixel X,Y V
 line X,Y X,Y V
 circle CX,CY R V
+ellipse CX,CY RX,RY V
+outline X,Y X,Y V [T]
+ring CX,CY R V [T]
 flip h | flip v
+mirror h | mirror v
 ```
 
 Where `V` is the same value form as a cell (`identifier`, `#hex`, or `.`). The base canvas is fully transparent; `.` paints transparency, so it also *erases* a region back to clear.
@@ -71,7 +75,17 @@ Where `V` is the same value form as a cell (`identifier`, `#hex`, or `.`). The b
 | `pixel x,y V` | Set a single pixel |
 | `line x0,y0 x1,y1 V` | Bresenham line, 1px thick |
 | `circle cx,cy r V` | Filled disc of radius `r` |
-| `flip h` / `flip v` | Reflect the whole canvas left↔right (`h`) or top↔bottom (`v`) — re-orients, does not symmetrize |
+| `ellipse cx,cy rx,ry V` | Filled ellipse; pixel `(dx,dy)` is in when `dx²·ry² + dy²·rx² <= rx²·ry²`. `circle` is `rx = ry` |
+| `outline x0,y0 x1,y1 V [T]` | Hollow rectangle, border thickness `T` (default 1, minimum 1) |
+| `ring cx,cy r V [T]` | Hollow circle, thickness `T` (default 1, minimum 1); `T >= r` gives a filled disc |
+| `flip h` / `flip v` | Swap the whole canvas left↔right (`h`) or top↔bottom (`v`) — re-orients, does not symmetrize |
+| `mirror h` / `mirror v` | Copy the left half onto the right (`h`) or the top half onto the bottom (`v`), mirrored; an odd centre column/row stays |
+
+The optional trailing `T` is an integer; values are never integers, so it is unambiguous.
+
+### Reserved words
+
+`palette`, `sprite`, `fill`, `rect`, `pixel`, `line`, `circle`, `ellipse`, `outline`, `ring`, `flip` and `mirror` are keywords and cannot be used as palette, sprite, or color names. Longer names that merely start with one (`ringo`, `outlined`) are fine.
 
 ## Comments
 

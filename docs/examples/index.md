@@ -8,6 +8,10 @@ Every sprite below is a `.pix` file in [`examples/`](https://github.com/msyavuz/
     <figcaption>heart · 16×16</figcaption>
   </figure>
   <figure style="margin:0;text-align:center;">
+    <img src="/sprites/shapes.png" alt="Shape ops tour" style="image-rendering:pixelated;" />
+    <figcaption>shapes · 24×16</figcaption>
+  </figure>
+  <figure style="margin:0;text-align:center;">
     <img src="/sprites/coin.png" alt="Gold coin" style="image-rendering:pixelated;" />
     <figcaption>coin · 16×16</figcaption>
   </figure>
@@ -51,11 +55,12 @@ Every sprite below is a `.pix` file in [`examples/`](https://github.com/msyavuz/
 
 ## Source files
 
-All of these are written as **shape ops** — `fill`, `rect`, `line`, `circle`, `pixel` (and `flip`).
+All of these are written as **shape ops** — `fill`, `rect`, `line`, `circle`, `pixel`, `ellipse`, `outline`, `ring` and `mirror` (and `flip`).
 
 | Example | Subject | Size |
 |---|---|---|
 | [`heart.pix`](https://github.com/msyavuz/pixel-dsl/blob/main/examples/heart.pix) | Heart | 16×16 |
+| [`shapes.pix`](https://github.com/msyavuz/pixel-dsl/blob/main/examples/shapes.pix) | Outline / ellipse / ring / mirror tour | 24×16 |
 | [`coin.pix`](https://github.com/msyavuz/pixel-dsl/blob/main/examples/coin.pix) | Gold coin | 16×16 |
 | [`potion.pix`](https://github.com/msyavuz/pixel-dsl/blob/main/examples/potion.pix) | Potion flask | 16×16 |
 | [`flag-ops.pix`](https://github.com/msyavuz/pixel-dsl/blob/main/examples/flag-ops.pix) | Jolly Roger flag | 16×12 |

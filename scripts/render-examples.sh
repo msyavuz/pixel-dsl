@@ -16,6 +16,7 @@ mkdir -p "$out"
 # name:scale
 renders=(
   "flag-ops:12"
+  "shapes:10"
   "heart:12"
   "coin:12"
   "potion:12"
