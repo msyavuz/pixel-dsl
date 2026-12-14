@@ -1,0 +1,15 @@
+palette cb {
+  dark d #222222
+  light l #eeeeee
+}
+
+sprite checkerboard 8x8 palette=cb {
+  d l d l d l d l
+  l d l d l d l d
+  d l d l d l d l
+  l d l d l d l d
+  d l d l d l d l
+  l d l d l d l d
+  d l d l d l d l
+  l d l d l d l d
+}

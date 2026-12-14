@@ -1,0 +1,53 @@
+palette p {
+  outline o #1b1b2f
+  skin s #f2b88f
+  skind d #d99a73
+  hair h #5a3825
+  hairl l #8a5a3c
+  shirt c #4361ee
+  shirtd u #2f46b5
+  eye e #1b1b2f
+  white w #ffffff
+  cheek x #ff6b6b60
+  shadow z #00000050
+}
+
+sprite avatar 32x32 palette=p {
+  rect 9,30 22,31 z
+  rect 5,22 26,29 o
+  rect 6,23 25,29 c
+  rect 6,23 9,29 u
+  rect 13,21 18,24 o
+  rect 14,21 17,23 s
+  rect 14,23 17,23 d
+
+  rect 10,3 21,4 o
+  rect 8,5 23,6 o
+  rect 7,7 24,19 o
+  rect 8,19 23,20 o
+  rect 10,21 21,21 o
+  rect 11,4 20,4 h
+  rect 9,5 22,7 h
+  rect 8,8 23,10 h
+  rect 8,10 9,15 h
+  rect 22,10 23,15 h
+  rect 10,10 21,19 s
+  rect 9,16 22,18 s
+  rect 11,19 20,20 s
+  rect 11,10 20,10 h
+  rect 12,11 14,11 h
+  rect 17,11 19,11 h
+  rect 12,5 15,6 l
+  rect 20,16 22,19 d
+  rect 19,19 20,20 d
+
+  rect 12,13 13,15 e
+  rect 18,13 19,15 e
+  pixel 12,13 w
+  pixel 18,13 w
+  rect 10,16 11,16 x
+  rect 20,16 21,16 x
+  rect 14,17 17,17 o
+  pixel 13,16 o
+  pixel 18,16 o
+}

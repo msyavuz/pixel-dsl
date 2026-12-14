@@ -1,0 +1,25 @@
+palette p {
+  yellow y #ffd400
+  black k #000000
+}
+
+sprite smiley 16x16 palette=p {
+  rect 5,0 10,0 y
+  rect 3,1 12,1 y
+  rect 2,2 13,2 y
+  rect 1,3 14,3 y
+  rect 0,4 15,11 y
+  rect 1,12 14,12 y
+  rect 2,13 13,13 y
+  rect 3,14 12,14 y
+  rect 5,15 10,15 y
+
+  rect 4,4 5,7 k
+  rect 10,4 11,7 k
+
+  pixel 3,9 k
+  pixel 12,9 k
+  rect 4,10 5,11 k
+  rect 10,10 11,11 k
+  rect 6,12 9,12 k
+}

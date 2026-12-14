@@ -1,0 +1,18 @@
+palette p {
+  blade b #ced4da
+  edge e #f8f9fa
+  guard g #ffd43b
+  grip r #7f4f24
+  pommel p #fab005
+}
+
+sprite sword 16x16 palette=p {
+  line 14,1 6,9 b
+  line 14,2 7,9 e
+  line 4,7 8,11 g
+  line 5,7 9,11 g
+  line 5,10 2,13 r
+  line 6,10 3,13 r
+  rect 1,14 2,15 p
+  pixel 3,14 p
+}
