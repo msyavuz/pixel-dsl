@@ -2,7 +2,7 @@
 
 For anything beyond a few cells, the cell grid gets unwieldy. Shape ops let you describe a sprite as composable shapes — much friendlier for humans *and* LLMs.
 
-A sprite body is **either** a cell grid **or** a sequence of ops, not both. Ops paint in order onto a transparent base; later ops overwrite earlier ones. Out-of-bounds coordinates are silently clipped.
+A sprite body is **either** a cell grid **or** a sequence of ops, not both. Ops paint in order onto a transparent base; later opaque ops overwrite earlier ones, while partial-alpha ops blend over them (see [Transparency](#transparency)). Out-of-bounds coordinates are silently clipped.
 
 ## `fill V`
 
@@ -89,11 +89,13 @@ The canvas starts **fully transparent** and the PNG is written as RGBA, so anyth
   }
   ```
 
-- **Alpha in hex** — `#rgba` or `#rrggbbaa`. `#00000000` is fully transparent; partial alpha tints what's beneath:
+- **Alpha in hex** — `#rgba` or `#rrggbbaa`. `#00000000` is fully transparent; partial alpha is composited over what's beneath (source-over):
 
   ```pix
   rect 0,0 15,15 #00000080   // 50%-opacity black wash
   ```
+
+  Per channel, with alpha `sa`/`da` in 0–255 and integer math throughout (so results are identical on every platform): `outA = sa + round(da·(255−sa)/255)` and `out = round((sc·sa + dc·da·(255−sa)/255) / outA)`. Over a transparent pixel the source color and alpha are kept as-is; an opaque source replaces the pixel; `#00000000` changes nothing. Only `.` erases — it resets the pixel to fully transparent instead of blending. `fill` with a partial alpha blends over the current canvas too.
 
 ## Order matters
 

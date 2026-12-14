@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { decodePNG, loadFixture } from "../test/helpers.js";
 import { parse } from "./index.js";
-import { RenderError, render } from "./render.js";
+import { RenderError, render, renderPixels } from "./render.js";
 
 function programOf(source: string) {
 	const { ast, errors } = parse(source);
@@ -210,5 +210,49 @@ describe("render", () => {
 				expect((e as RenderError).diagnostic.code).toBe("render.bad_axis");
 			}
 		});
+	});
+});
+
+describe("partial alpha blending", () => {
+	const px = (src: string) =>
+		Array.from(renderPixels(programOf(src)).data.slice(0, 4));
+
+	it("blends 50% over opaque", () => {
+		expect(px("sprite a 1x1 { fill #ff0000 pixel 0,0 #0000ff80 }")).toEqual([
+			127, 0, 128, 255,
+		]);
+	});
+
+	it("keeps source alpha over transparent", () => {
+		expect(px("sprite a 1x1 { pixel 0,0 #0000ff80 }")).toEqual([
+			0, 0, 255, 128,
+		]);
+	});
+
+	it("stacks two 50% layers", () => {
+		expect(
+			px(
+				"sprite a 1x1 { fill #ffffff pixel 0,0 #00000080 pixel 0,0 #00000080 }",
+			),
+		).toEqual([63, 63, 63, 255]);
+	});
+
+	it("`.` erases opaque pixels", () => {
+		expect(px("sprite a 1x1 { fill #f00 pixel 0,0 . }")).toEqual([0, 0, 0, 0]);
+	});
+
+	it("blends partial-alpha fill and rect over the canvas", () => {
+		expect(px("sprite a 1x1 { fill #ffffff fill #00000080 }")).toEqual([
+			127, 127, 127, 255,
+		]);
+		expect(px("sprite a 2x1 { fill #ffffff rect 0,0 1,0 #00000080 }")).toEqual([
+			127, 127, 127, 255,
+		]);
+	});
+
+	it("opaque ops still replace", () => {
+		expect(px("sprite a 1x1 { fill #f00 fill #0f0 }")).toEqual([
+			0, 255, 0, 255,
+		]);
 	});
 });
