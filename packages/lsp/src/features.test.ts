@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { CompletionItemKind, DiagnosticSeverity } from "vscode-languageserver";
 import {
 	computeCompletions,
+	computeDefinition,
 	computeDiagnostics,
 	computeHover,
 } from "./features.js";
@@ -31,6 +32,15 @@ describe("computeDiagnostics", () => {
 	it("reports a bad flip axis", () => {
 		const diags = computeDiagnostics("sprite s 2x2 { fill . flip z }");
 		expect(diags.some((d) => d.code === "render.bad_axis")).toBe(true);
+	});
+
+	it("reports use cycles and unknown sprites", () => {
+		const cycle = computeDiagnostics(
+			"sprite a 1x1 { use b at 0,0 }\nsprite b 1x1 { use a at 0,0 }",
+		);
+		expect(cycle.some((d) => d.code === "render.use_cycle")).toBe(true);
+		const unknown = computeDiagnostics("sprite a 1x1 { use zz at 0,0 }");
+		expect(unknown.some((d) => d.code === "render.unknown_sprite")).toBe(true);
 	});
 });
 
@@ -67,5 +77,46 @@ describe("computeCompletions", () => {
 		);
 		expect(short).toBeDefined();
 		expect(short?.detail).toContain("white");
+	});
+});
+
+describe("computeDefinition", () => {
+	const text =
+		"sprite eye 1x1 { fill #fff }\nsprite face 4x4 {\n  use eye at 1,1\n}";
+
+	it("jumps from a used name to its sprite declaration", () => {
+		const loc = computeDefinition(
+			text,
+			{ line: 2, character: 7 },
+			"file:///a.pix",
+		);
+		expect(loc).toEqual({
+			uri: "file:///a.pix",
+			range: {
+				start: { line: 0, character: 7 },
+				end: { line: 0, character: 10 },
+			},
+		});
+	});
+
+	it("returns null elsewhere or for unknown names", () => {
+		expect(computeDefinition(text, { line: 2, character: 2 }, "u")).toBeNull();
+		expect(
+			computeDefinition(
+				"sprite a 1x1 { use q at 0,0 }",
+				{ line: 0, character: 20 },
+				"u",
+			),
+		).toBeNull();
+	});
+});
+
+describe("sprite name completions", () => {
+	it("offers declared sprite names", () => {
+		const items = computeCompletions("sprite eye 1x1 { . }", {
+			line: 0,
+			character: 0,
+		});
+		expect(items.some((i) => i.label === "eye")).toBe(true);
 	});
 });

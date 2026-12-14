@@ -10,6 +10,7 @@ import {
 import { TextDocument } from "vscode-languageserver-textdocument";
 import {
 	computeCompletions,
+	computeDefinition,
 	computeDiagnostics,
 	computeHover,
 } from "./features.js";
@@ -21,6 +22,7 @@ connection.onInitialize(() => ({
 	capabilities: {
 		textDocumentSync: TextDocumentSyncKind.Incremental,
 		hoverProvider: true,
+		definitionProvider: true,
 		completionProvider: { resolveProvider: false },
 	},
 }));
@@ -43,6 +45,13 @@ connection.onHover((params) => {
 connection.onCompletion((params) => {
 	const doc = documents.get(params.textDocument.uri);
 	return doc ? computeCompletions(doc.getText(), params.position) : [];
+});
+
+connection.onDefinition((params) => {
+	const doc = documents.get(params.textDocument.uri);
+	return doc
+		? computeDefinition(doc.getText(), params.position, doc.uri)
+		: null;
 });
 
 documents.listen(connection);
