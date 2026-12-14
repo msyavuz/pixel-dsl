@@ -208,6 +208,10 @@
         {
           "type": "SYMBOL",
           "name": "flip_op"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "use_op"
         }
       ]
     },
@@ -368,6 +372,64 @@
           }
         }
       ]
+    },
+    "use_op": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "use"
+          },
+          {
+            "type": "FIELD",
+            "name": "name",
+            "content": {
+              "type": "SYMBOL",
+              "name": "identifier"
+            }
+          },
+          {
+            "type": "STRING",
+            "value": "at"
+          },
+          {
+            "type": "FIELD",
+            "name": "at",
+            "content": {
+              "type": "SYMBOL",
+              "name": "coord"
+            }
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "flip"
+                  },
+                  {
+                    "type": "FIELD",
+                    "name": "axis",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "identifier"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        ]
+      }
     },
     "coord": {
       "type": "SEQ",

@@ -211,4 +211,149 @@ describe("render", () => {
 			}
 		});
 	});
+
+	describe("use", () => {
+		const PAL = "palette p { red r #ff0000 blue b #0000ff green g #00ff00 }\n";
+		function pixelAt(data: Buffer, width: number, x: number, y: number) {
+			const i = (y * width + x) * 4;
+			return [data[i], data[i + 1], data[i + 2], data[i + 3]];
+		}
+		const px = (src: string, name?: string) => {
+			const out = decodePNG(render(programOf(src), { spriteName: name }));
+			return (x: number, y: number) => pixelAt(out.data, out.width, x, y);
+		};
+		const RED = [255, 0, 0, 255];
+		const CLEAR = [0, 0, 0, 0];
+
+		it("stamps at an offset, leaving transparent source pixels untouched", () => {
+			const at = px(
+				`${PAL}sprite a 2x1 palette=p { fill . pixel 1,0 r }
+				sprite m 4x2 palette=p { fill b use a at 1,1 }`,
+				"m",
+			);
+			expect(at(1, 1)).toEqual([0, 0, 255, 255]);
+			expect(at(2, 1)).toEqual(RED);
+			expect(at(0, 0)).toEqual([0, 0, 255, 255]);
+		});
+
+		it("clips on the right and bottom", () => {
+			const at = px(
+				`${PAL}sprite a 3x3 palette=p { fill r }
+				sprite m 4x4 palette=p { use a at 2,2 }`,
+				"m",
+			);
+			expect(at(3, 3)).toEqual(RED);
+			expect(at(1, 1)).toEqual(CLEAR);
+		});
+
+		it("flips only the stamped copy", () => {
+			const src = (
+				flip: string,
+			) => `${PAL}sprite a 2x1 palette=p { fill . pixel 0,0 r }
+				sprite m 2x2 palette=p { pixel 0,1 g use a at 0,0 ${flip} }`;
+			const h = px(src("flip h"), "m");
+			expect(h(1, 0)).toEqual(RED);
+			expect(h(0, 0)).toEqual(CLEAR);
+			expect(h(0, 1)).toEqual([0, 255, 0, 255]);
+			const v = px(
+				`${PAL}sprite a 1x2 palette=p { fill . pixel 0,0 r }
+				sprite m 1x2 palette=p { use a at 0,0 flip v }`,
+				"m",
+			);
+			expect(v(0, 1)).toEqual(RED);
+			expect(v(0, 0)).toEqual(CLEAR);
+		});
+
+		it("uses a sprite from another palette, declared later", () => {
+			const at = px(
+				`${PAL}palette q { red r #123456 }
+				sprite m 1x1 palette=p { use a at 0,0 }
+				sprite a 1x1 palette=q { fill r }`,
+				"m",
+			);
+			expect(at(0, 0)).toEqual([0x12, 0x34, 0x56, 255]);
+		});
+
+		it("stamps a cell-grid sprite", () => {
+			const at = px(
+				`${PAL}sprite a 2x1 palette=p { r b }
+				sprite m 2x1 palette=p { use a at 0,0 }`,
+				"m",
+			);
+			expect(at(0, 0)).toEqual(RED);
+			expect(at(1, 0)).toEqual([0, 0, 255, 255]);
+		});
+
+		it("nests uses", () => {
+			const at = px(
+				`${PAL}sprite a 1x1 palette=p { fill r }
+				sprite b 2x1 palette=p { use a at 1,0 }
+				sprite m 3x1 palette=p { use b at 1,0 }`,
+				"m",
+			);
+			expect(at(2, 0)).toEqual(RED);
+			expect(at(1, 0)).toEqual(CLEAR);
+		});
+
+		it("blends partially transparent source pixels over the destination", () => {
+			const at = px(
+				`${PAL}sprite a 1x1 { fill #ff000080 }
+				sprite m 1x1 palette=p { fill b use a at 0,0 }`,
+				"m",
+			);
+			const [r, , b, a] = at(0, 0);
+			expect(a).toBe(255);
+			expect(r).toBeGreaterThan(100);
+			expect(b).toBeGreaterThan(100);
+		});
+
+		const diag = (src: string, name: string) => {
+			try {
+				render(programOf(src), { spriteName: name });
+			} catch (e) {
+				return (e as RenderError).diagnostic;
+			}
+			throw new Error("expected throw");
+		};
+
+		it("reports a self cycle", () => {
+			const d = diag("sprite a 1x1 { use a at 0,0 }", "a");
+			expect(d.code).toBe("render.use_cycle");
+			expect(d.message).toContain("a -> a");
+		});
+
+		it("reports an indirect cycle with the chain", () => {
+			const d = diag(
+				"sprite a 1x1 { use b at 0,0 } sprite b 1x1 { use a at 0,0 }",
+				"a",
+			);
+			expect(d.code).toBe("render.use_cycle");
+			expect(d.message).toContain("a -> b -> a");
+		});
+
+		it("reports an unknown sprite with a hint", () => {
+			const d = diag("sprite a 1x1 { use nope at 0,0 }", "a");
+			expect(d.code).toBe("render.unknown_sprite");
+			expect(d.hint).toContain("a");
+			expect(d.loc).toEqual({ line: 1, col: 20 });
+		});
+
+		it("reports a bad flip axis on use", () => {
+			const d = diag(
+				"sprite b 1x1 { fill #fff } sprite a 1x1 { use b at 0,0 flip z }",
+				"a",
+			);
+			expect(d.code).toBe("render.bad_axis");
+		});
+
+		it("renders the walk-cycle fixture to match the golden PNG", () => {
+			const actual = decodePNG(
+				render(programOf(loadFixture("walk-cycle.pix"))),
+			);
+			const golden = decodePNG("golden/walk-cycle.png");
+			expect(actual.width).toBe(32);
+			expect(actual.height).toBe(16);
+			expect(actual.data).toEqual(golden.data);
+		});
+	});
 });

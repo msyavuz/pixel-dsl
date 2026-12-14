@@ -7,6 +7,7 @@ import type {
 	Program,
 	SpriteDecl,
 	SpriteOp,
+	UseOp,
 } from "./ast.js";
 import type { Diagnostic } from "./errors.js";
 import {
@@ -140,7 +141,7 @@ function applyOp(
 	pixels: Rgba[],
 	width: number,
 	height: number,
-	op: SpriteOp,
+	op: Exclude<SpriteOp, FlipOp | UseOp>,
 	color: Rgba,
 	sprite: SpriteDecl,
 ) {
@@ -232,7 +233,7 @@ function applyFlip(
 	pixels: Rgba[],
 	width: number,
 	height: number,
-	op: FlipOp,
+	op: { axis: string; loc: Location },
 	sprite: SpriteDecl,
 ) {
 	if (op.axis !== "h" && op.axis !== "v") {
@@ -271,9 +272,79 @@ function applyFlip(
 	}
 }
 
+function blend(src: Rgba, dst: Rgba): Rgba {
+	if (src.a === 255 || dst.a === 0) return src;
+	const sa = src.a / 255;
+	const da = dst.a / 255;
+	const oa = sa + da * (1 - sa);
+	const mix = (s: number, d: number) =>
+		Math.round((s * sa + d * da * (1 - sa)) / oa);
+	return {
+		r: mix(src.r, dst.r),
+		g: mix(src.g, dst.g),
+		b: mix(src.b, dst.b),
+		a: Math.round(oa * 255),
+	};
+}
+
+function applyUse(
+	pixels: Rgba[],
+	sprite: SpriteDecl,
+	op: UseOp,
+	ctx: RenderCtx,
+	stack: string[],
+) {
+	const target = ctx.program.sprites.find((s) => s.name === op.name);
+	if (!target) {
+		throw new RenderError(`Sprite \`${op.name}\` not found.`, {
+			code: "render.unknown_sprite",
+			severity: "error",
+			message: `Sprite \`${sprite.name}\` uses unknown sprite \`${op.name}\`.`,
+			loc: op.nameLoc,
+			hint: `Available sprites: ${ctx.program.sprites.map((s) => s.name).join(", ") || "(none)"}.`,
+		});
+	}
+	if (stack.includes(op.name)) {
+		const chain = [...stack.slice(stack.indexOf(op.name)), op.name].join(
+			" -> ",
+		);
+		throw new RenderError(`Sprite use cycle: ${chain}`, {
+			code: "render.use_cycle",
+			severity: "error",
+			message: `Sprite use cycle: ${chain}`,
+			loc: op.nameLoc,
+			hint: "A sprite cannot use itself, directly or through other sprites.",
+		});
+	}
+	const sub = renderSpritePixels(target, ctx, [...stack, op.name]);
+	if (op.flip !== undefined) {
+		applyFlip(
+			sub,
+			target.width,
+			target.height,
+			{ axis: op.flip, loc: op.flipLoc ?? op.loc },
+			sprite,
+		);
+	}
+	for (let sy = 0; sy < target.height; sy++) {
+		const y = op.y + sy;
+		if (y >= sprite.height) break;
+		for (let sx = 0; sx < target.width; sx++) {
+			const x = op.x + sx;
+			if (x >= sprite.width) break;
+			const src = sub[sy * target.width + sx];
+			if (src.a === 0) continue;
+			const i = y * sprite.width + x;
+			pixels[i] = blend(src, pixels[i]);
+		}
+	}
+}
+
 function renderOps(
 	sprite: SpriteDecl,
 	palette: ResolvedPalette | undefined,
+	ctx: RenderCtx,
+	stack: string[],
 ): Rgba[] {
 	const pixels: Rgba[] = new Array(sprite.width * sprite.height);
 	for (let i = 0; i < pixels.length; i++) pixels[i] = TRANSPARENT;
@@ -282,10 +353,55 @@ function renderOps(
 			applyFlip(pixels, sprite.width, sprite.height, op, sprite);
 			continue;
 		}
+		if (op.type === "UseOp") {
+			applyUse(pixels, sprite, op, ctx, stack);
+			continue;
+		}
 		const color = resolveOpValue(op.value, palette, sprite.name);
 		applyOp(pixels, sprite.width, sprite.height, op, color, sprite);
 	}
 	return pixels;
+}
+
+interface RenderCtx {
+	program: Program;
+	palettes: Map<string, ResolvedPalette>;
+}
+
+function renderSpritePixels(
+	sprite: SpriteDecl,
+	ctx: RenderCtx,
+	stack: string[],
+): Rgba[] {
+	const palette = pickPalette(sprite, ctx.palettes);
+	const expected = sprite.width * sprite.height;
+
+	if (sprite.cells.length > 0 && sprite.ops.length > 0) {
+		throw new RenderError(
+			`Sprite \`${sprite.name}\` mixes a cell grid with ops; choose one mode.`,
+			{
+				code: "render.mixed_body",
+				severity: "error",
+				message: `Sprite \`${sprite.name}\` mixes a cell grid with shape ops.`,
+				loc: sprite.loc,
+				hint: "A sprite body is either a cell grid or a sequence of ops, not both.",
+			},
+		);
+	}
+
+	if (sprite.ops.length > 0) return renderOps(sprite, palette, ctx, stack);
+	if (sprite.cells.length !== expected) {
+		throw new RenderError(
+			`Sprite \`${sprite.name}\` declares ${sprite.width}x${sprite.height} (${expected} cells) but has ${sprite.cells.length}.`,
+			{
+				code: "render.cell_count_mismatch",
+				severity: "error",
+				message: `Sprite \`${sprite.name}\` declares ${expected} cells but has ${sprite.cells.length}.`,
+				loc: sprite.loc,
+			},
+		);
+	}
+	return sprite.cells.map((c) => resolveCell(c, palette, sprite.name));
 }
 
 function nearestNeighbor(
@@ -337,39 +453,9 @@ export function renderPixels(
 	}
 
 	const sprite = findSprite(program, opts.spriteName);
-	const palette = pickPalette(sprite, palettes);
-	const expected = sprite.width * sprite.height;
-
-	if (sprite.cells.length > 0 && sprite.ops.length > 0) {
-		throw new RenderError(
-			`Sprite \`${sprite.name}\` mixes a cell grid with ops; choose one mode.`,
-			{
-				code: "render.mixed_body",
-				severity: "error",
-				message: `Sprite \`${sprite.name}\` mixes a cell grid with shape ops.`,
-				loc: sprite.loc,
-				hint: "A sprite body is either a cell grid or a sequence of ops, not both.",
-			},
-		);
-	}
-
-	let pixels: Rgba[];
-	if (sprite.ops.length > 0) {
-		pixels = renderOps(sprite, palette);
-	} else {
-		if (sprite.cells.length !== expected) {
-			throw new RenderError(
-				`Sprite \`${sprite.name}\` declares ${sprite.width}x${sprite.height} (${expected} cells) but has ${sprite.cells.length}.`,
-				{
-					code: "render.cell_count_mismatch",
-					severity: "error",
-					message: `Sprite \`${sprite.name}\` declares ${expected} cells but has ${sprite.cells.length}.`,
-					loc: sprite.loc,
-				},
-			);
-		}
-		pixels = sprite.cells.map((c) => resolveCell(c, palette, sprite.name));
-	}
+	const pixels = renderSpritePixels(sprite, { program, palettes }, [
+		sprite.name,
+	]);
 
 	const scaled = nearestNeighbor(pixels, sprite.width, sprite.height, scale);
 	const width = sprite.width * scale;

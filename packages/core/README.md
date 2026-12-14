@@ -29,6 +29,8 @@ if (errors.length === 0 && ast) {
 }
 ```
 
+Sprites can reuse each other: `use NAME at X,Y [flip h|v]` stamps another sprite (any palette, declared anywhere) onto the current one.
+
 ## API
 
 | Export | Description |

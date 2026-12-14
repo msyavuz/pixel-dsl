@@ -3,7 +3,8 @@
 Language server for [Pixel-DSL](https://github.com/msyavuz/pixel-dsl). It reuses the `@pixel-dsl/core` parser to provide:
 
 - **Diagnostics** — parse, lex, and semantic (render-time) errors as you type, with `line:col` ranges and hints. Catches unknown palette shorts, cell-count mismatches, bad `flip` axes, and more.
-- **Hover** — documentation for keywords and shape ops (`palette`, `sprite`, `fill`, `rect`, `pixel`, `line`, `circle`, `flip`).
+- **Go to definition** — on the `NAME` in `use NAME at X,Y`, jumps to the sprite declaration; sprite names are also offered as completions.
+- **Hover** — documentation for keywords and shape ops (`palette`, `sprite`, `fill`, `rect`, `pixel`, `line`, `circle`, `flip`, `use`).
 - **Completion** — op keywords plus the palette shorts declared in the current document.
 
 ## Install

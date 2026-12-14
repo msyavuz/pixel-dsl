@@ -1,0 +1,38 @@
+// Two-frame walk cycle: both frames stamp the same `body`, only the legs differ.
+palette walker {
+  skin  s #f2c9a0
+  shirt t #3b6fd4
+  pants p #2b2f4a
+  shoe  h #5a3a1e
+  eye   e #1b1b1b
+}
+
+sprite walk 32x16 palette=walker {
+  use frame1 at 0,0
+  use frame2 at 16,0
+}
+
+sprite body 16x16 palette=walker {
+  rect 5,1 10,6 s
+  pixel 7,3 e
+  pixel 9,3 e
+  rect 4,7 11,11 t
+  rect 3,8 3,10 s
+  rect 12,8 12,10 s
+}
+
+sprite frame1 16x16 palette=walker {
+  use body at 0,0
+  rect 5,12 7,13 p
+  rect 9,12 10,14 p
+  rect 4,14 7,14 h
+  rect 9,15 12,15 h
+}
+
+sprite frame2 16x16 palette=walker {
+  use body at 0,0
+  rect 5,12 6,14 p
+  rect 8,12 10,13 p
+  rect 4,15 7,15 h
+  rect 8,14 11,14 h
+}

@@ -80,6 +80,18 @@ export const Flip = createToken({
 	longer_alt: Identifier,
 });
 
+export const Use = createToken({
+	name: "Use",
+	pattern: /use/,
+	longer_alt: Identifier,
+});
+
+export const At = createToken({
+	name: "At",
+	pattern: /at/,
+	longer_alt: Identifier,
+});
+
 export const Dot = createToken({ name: "Dot", pattern: /\./ });
 
 export const Slash = createToken({ name: "Slash", pattern: /\// });
@@ -103,6 +115,8 @@ export const allTokens = [
 	Line,
 	Circle,
 	Flip,
+	Use,
+	At,
 	Identifier,
 	Dot,
 	Slash,

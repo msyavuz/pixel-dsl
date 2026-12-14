@@ -10,6 +10,7 @@ import {
 	type Diagnostic,
 	DiagnosticSeverity,
 	type Hover,
+	type Location,
 	type Position,
 	type Range,
 } from "vscode-languageserver";
@@ -25,11 +26,13 @@ export const KEYWORD_DOCS: Record<string, string> = {
 	pixel: "`pixel x,y V` — set a single pixel.",
 	line: "`line x0,y0 x1,y1 V` — Bresenham line, 1px thick.",
 	circle: "`circle cx,cy r V` — filled disc of radius `r`.",
+	use: "`use NAME at X,Y [flip h|v]` — stamp sprite `NAME` (declared anywhere, any palette) onto this sprite at offset `X,Y`. Clipped to the canvas; transparent pixels are left untouched.",
+	at: "`at X,Y` — offset keyword used by `use`.",
 	flip: "`flip h` / `flip v` — mirror everything drawn so far, left↔right (`h`) or top↔bottom (`v`).",
 };
 
 const TOP_KEYWORDS = ["palette", "sprite"];
-const OP_KEYWORDS = ["fill", "rect", "pixel", "line", "circle", "flip"];
+const OP_KEYWORDS = ["fill", "rect", "pixel", "line", "circle", "flip", "use"];
 
 function lineOf(text: string, line: number): string {
 	return text.split(/\r?\n/)[line] ?? "";
@@ -134,6 +137,45 @@ function paletteShorts(text: string): ShortEntry[] {
 	return out;
 }
 
+/** Go-to-definition for the sprite name in `use NAME at X,Y`. */
+export function computeDefinition(
+	text: string,
+	pos: Position,
+	uri: string,
+): Location | null {
+	const { ast } = parse(text);
+	if (!ast) return null;
+	for (const sprite of ast.sprites) {
+		for (const op of sprite.ops) {
+			if (op.type !== "UseOp") continue;
+			if (
+				op.nameLoc.line - 1 !== pos.line ||
+				pos.character < op.nameLoc.col - 1 ||
+				pos.character > op.nameLoc.col - 1 + op.name.length
+			) {
+				continue;
+			}
+			const target = ast.sprites.find((s) => s.name === op.name);
+			if (!target) return null;
+			const start = {
+				line: target.nameLoc.line - 1,
+				character: target.nameLoc.col - 1,
+			};
+			return {
+				uri,
+				range: {
+					start,
+					end: {
+						line: start.line,
+						character: start.character + op.name.length,
+					},
+				},
+			};
+		}
+	}
+	return null;
+}
+
 /** Completion: every keyword plus the palette shorts declared in the document. */
 export function computeCompletions(
 	text: string,
@@ -145,6 +187,13 @@ export function computeCompletions(
 			label: kw,
 			kind: CompletionItemKind.Keyword,
 			documentation: { kind: "markdown", value: KEYWORD_DOCS[kw] },
+		});
+	}
+	for (const sprite of parse(text).ast?.sprites ?? []) {
+		items.push({
+			label: sprite.name,
+			kind: CompletionItemKind.Reference,
+			detail: `sprite ${sprite.width}x${sprite.height}`,
 		});
 	}
 	for (const entry of paletteShorts(text)) {

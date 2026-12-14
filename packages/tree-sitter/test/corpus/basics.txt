@@ -77,3 +77,36 @@ sprite hero 2x2 {
       (identifier))
     (cell
       (transparent))))
+
+================================================================================
+Use op with and without flip
+================================================================================
+
+sprite body 2x2 { fill k }
+sprite face 4x4 {
+  use body at 1,2 flip h
+  use body at 0,0
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (sprite_decl
+    name: (identifier)
+    size: (dimensions)
+    (fill_op
+      value: (identifier)))
+  (sprite_decl
+    name: (identifier)
+    size: (dimensions)
+    (use_op
+      name: (identifier)
+      at: (coord
+        x: (integer)
+        y: (integer))
+      axis: (identifier))
+    (use_op
+      name: (identifier)
+      at: (coord
+        x: (integer)
+        y: (integer)))))

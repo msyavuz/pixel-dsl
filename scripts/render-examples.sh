@@ -24,6 +24,7 @@ renders=(
   "cat:6"
   "spider:6"
   "pirate-skull:6"
+  "walk-cycle:8"
   "kraken:3"
   "pirate-galleon:3"
 )

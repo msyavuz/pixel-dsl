@@ -75,6 +75,30 @@ sprite arrow 8x8 {
 }
 ```
 
+## `use NAME at X,Y [flip h|v]`
+
+Stamp another sprite onto this canvas: draw an `eye` once, stamp it twice. `NAME` is any sprite in the file, declared before or after, in any palette (it renders with its own). It can be a cell-grid sprite.
+
+- The stamp's top-left lands at `X,Y`. Pixels past the right/bottom edge are clipped; offsets are non-negative.
+- Transparent source pixels leave the canvas untouched; opaque ones overwrite; partial alpha is blended source-over.
+- A trailing `flip h` / `flip v` mirrors only the stamped copy, and must be on the same line as the `use`. A `flip` on the next line is the ordinary canvas flip.
+- Cycles (`a` uses `b` uses `a`) are an error, `render.use_cycle`, with the chain in the message. An unknown `NAME` is `render.unknown_sprite`, with a hint listing the declared sprites.
+
+```pix
+sprite eye 3x3 palette=face {
+  rect 0,0 2,2 w
+  pixel 1,1 k
+}
+
+sprite face 16x8 palette=face {
+  fill s
+  use eye at 3,2
+  use eye at 10,2 flip h
+}
+```
+
+See the [walk cycle example](/examples/#walk-cycle) — two frames that share one `body`.
+
 ## Transparency
 
 The canvas starts **fully transparent** and the PNG is written as RGBA, so anything you don't paint stays see-through. Three ways to work with it:

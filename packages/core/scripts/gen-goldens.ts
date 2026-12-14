@@ -5,6 +5,7 @@ import { fixturePath, loadFixture } from "../test/helpers.js";
 const targets: Array<{ source: string; out: string; scale?: number }> = [
 	{ source: "check-2x2.pix", out: "golden/check-2x2.png" },
 	{ source: "hero-8x8.pix", out: "golden/hero-8x8.png" },
+	{ source: "walk-cycle.pix", out: "golden/walk-cycle.png" },
 ];
 
 for (const { source, out, scale } of targets) {

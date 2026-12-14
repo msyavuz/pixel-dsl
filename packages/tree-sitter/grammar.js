@@ -4,7 +4,7 @@
  *
  * Mirrors the canonical chevrotain grammar in @pixel-dsl/core. Keep the two in
  * sync: top-level palette/sprite declarations, cell-grid or shape-op bodies,
- * and the `flip h|v` transform op.
+ * the `flip h|v` transform op, and `use NAME at X,Y` sprite stamping.
  */
 
 /// <reference types="tree-sitter-cli/dsl" />
@@ -65,6 +65,7 @@ module.exports = grammar({
 				$.line_op,
 				$.circle_op,
 				$.flip_op,
+				$.use_op,
 			),
 
 		fill_op: ($) => seq("fill", field("value", $._value)),
@@ -96,6 +97,19 @@ module.exports = grammar({
 			),
 
 		flip_op: ($) => seq("flip", field("axis", $.identifier)),
+
+		// Greedy: a `flip` right after a `use` binds to it. The core parser
+		// only binds one on the same line; tree-sitter has no newline gate.
+		use_op: ($) =>
+			prec.right(
+				seq(
+					"use",
+					field("name", $.identifier),
+					"at",
+					field("at", $.coord),
+					optional(seq("flip", field("axis", $.identifier))),
+				),
+			),
 
 		coord: ($) => seq(field("x", $.integer), ",", field("y", $.integer)),
 

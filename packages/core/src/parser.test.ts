@@ -64,4 +64,20 @@ describe("Parser", () => {
 		const { errors } = parseProgram("sprite hero { k }");
 		expect(errors.length).toBeGreaterThan(0);
 	});
+
+	it("parses `use` with and without flip", () => {
+		for (const body of ["use a at 1,2", "use a at 1,2 flip h"]) {
+			const { errors } = parseProgram(`sprite b 4x4 { ${body} }`);
+			expect(errors).toEqual([]);
+		}
+	});
+
+	it("does not swallow a flip op on the next line into `use`", () => {
+		const { cst, errors } = parseProgram(
+			"sprite b 4x4 {\n use a at 0,0\n flip h\n}",
+		);
+		expect(errors).toEqual([]);
+		const ops = cst.children.spriteDecl[0].children.op;
+		expect(ops).toHaveLength(2);
+	});
 });

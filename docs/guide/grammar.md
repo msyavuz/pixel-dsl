@@ -60,6 +60,7 @@ pixel X,Y V
 line X,Y X,Y V
 circle CX,CY R V
 flip h | flip v
+use NAME at X,Y [flip h | flip v]
 ```
 
 Where `V` is the same value form as a cell (`identifier`, `#hex`, or `.`). The base canvas is fully transparent; `.` paints transparency, so it also *erases* a region back to clear.
@@ -72,6 +73,9 @@ Where `V` is the same value form as a cell (`identifier`, `#hex`, or `.`). The b
 | `line x0,y0 x1,y1 V` | Bresenham line, 1px thick |
 | `circle cx,cy r V` | Filled disc of radius `r` |
 | `flip h` / `flip v` | Reflect the whole canvas left↔right (`h`) or top↔bottom (`v`) — re-orients, does not symmetrize |
+| `use NAME at x,y [flip h\|v]` | Stamp sprite `NAME` onto this canvas at offset `x,y` — see [`use`](/guide/shape-ops#use-name-at-x-y) |
+
+`use` and `at` are keywords, so they can't be palette shorts (same as `fill`, `rect`, …).
 
 ## Comments
 
