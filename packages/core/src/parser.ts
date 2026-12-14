@@ -5,6 +5,7 @@ import {
 	Comma,
 	Dimensions,
 	Dot,
+	Ellipse,
 	Equals,
 	Fill,
 	Flip,
@@ -13,10 +14,13 @@ import {
 	Integer,
 	LBrace,
 	Line,
+	Mirror,
+	Outline,
 	Palette,
 	Pixel,
 	RBrace,
 	Rect,
+	Ring,
 	Slash,
 	Sprite,
 } from "./tokens.js";
@@ -86,6 +90,10 @@ class PixelParser extends CstParser {
 			{ ALT: () => this.SUBRULE(this.lineOp) },
 			{ ALT: () => this.SUBRULE(this.circleOp) },
 			{ ALT: () => this.SUBRULE(this.flipOp) },
+			{ ALT: () => this.SUBRULE(this.mirrorOp) },
+			{ ALT: () => this.SUBRULE(this.outlineOp) },
+			{ ALT: () => this.SUBRULE(this.ellipseOp) },
+			{ ALT: () => this.SUBRULE(this.ringOp) },
 		]);
 	});
 
@@ -124,6 +132,34 @@ class PixelParser extends CstParser {
 	private flipOp = this.RULE("flipOp", () => {
 		this.CONSUME(Flip);
 		this.CONSUME(Identifier, { LABEL: "axis" });
+	});
+
+	private mirrorOp = this.RULE("mirrorOp", () => {
+		this.CONSUME(Mirror);
+		this.CONSUME(Identifier, { LABEL: "axis" });
+	});
+
+	private outlineOp = this.RULE("outlineOp", () => {
+		this.CONSUME(Outline);
+		this.SUBRULE(this.coord, { LABEL: "from" });
+		this.SUBRULE2(this.coord, { LABEL: "to" });
+		this.SUBRULE(this.opValue);
+		this.OPTION(() => this.CONSUME(Integer, { LABEL: "thickness" }));
+	});
+
+	private ellipseOp = this.RULE("ellipseOp", () => {
+		this.CONSUME(Ellipse);
+		this.SUBRULE(this.coord, { LABEL: "center" });
+		this.SUBRULE2(this.coord, { LABEL: "radii" });
+		this.SUBRULE(this.opValue);
+	});
+
+	private ringOp = this.RULE("ringOp", () => {
+		this.CONSUME(Ring);
+		this.SUBRULE(this.coord, { LABEL: "center" });
+		this.CONSUME(Integer, { LABEL: "radius" });
+		this.SUBRULE(this.opValue);
+		this.OPTION(() => this.CONSUME2(Integer, { LABEL: "thickness" }));
 	});
 
 	private coord = this.RULE("coord", () => {

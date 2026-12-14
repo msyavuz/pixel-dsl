@@ -1,0 +1,15 @@
+palette duo {
+  dark d #1a1c2c
+  gold g #f4b41b
+  teal t #38b764
+}
+
+sprite shapes 16x16 palette=duo {
+  outline 0,0 15,15 d
+  outline 2,2 7,7 t 2
+  ellipse 11,5 3,2 g
+  ring 5,11 3 g 2
+  pixel 12,11 d
+  pixel 13,12 d
+  mirror h
+}

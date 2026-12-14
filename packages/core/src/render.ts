@@ -3,6 +3,7 @@ import type {
 	Cell,
 	FlipOp,
 	Location,
+	MirrorOp,
 	OpValue,
 	Program,
 	SpriteDecl,
@@ -203,14 +204,90 @@ function applyOp(
 					),
 				);
 			}
-			const r2 = op.r * op.r;
-			for (let dy = -op.r; dy <= op.r; dy++) {
-				for (let dx = -op.r; dx <= op.r; dx++) {
-					if (dx * dx + dy * dy <= r2) setPx(op.cx + dx, op.cy + dy);
+			fillEllipse(op.cx, op.cy, op.r, op.r, setPx);
+			return;
+		}
+		case "EllipseOp": {
+			if (op.rx < 0 || op.ry < 0) {
+				throw new RenderError(
+					`ellipse radii must be non-negative (got ${op.rx},${op.ry}).`,
+					opDiagnostic(
+						"render.bad_radius",
+						`Ellipse radii ${op.rx},${op.ry} must be non-negative.`,
+						op.loc,
+						sprite.name,
+					),
+				);
+			}
+			fillEllipse(op.cx, op.cy, op.rx, op.ry, setPx);
+			return;
+		}
+		case "OutlineOp": {
+			checkThickness("outline", op.thickness, op.loc, sprite.name);
+			const xMin = Math.min(op.x0, op.x1);
+			const xMax = Math.max(op.x0, op.x1);
+			const yMin = Math.min(op.y0, op.y1);
+			const yMax = Math.max(op.y0, op.y1);
+			const t = op.thickness;
+			for (let y = yMin; y <= yMax; y++) {
+				for (let x = xMin; x <= xMax; x++) {
+					const inner =
+						x >= xMin + t && x <= xMax - t && y >= yMin + t && y <= yMax - t;
+					if (!inner) setPx(x, y);
 				}
 			}
 			return;
 		}
+		case "RingOp": {
+			checkThickness("ring", op.thickness, op.loc, sprite.name);
+			const r2 = op.r * op.r;
+			const inner = Math.max(op.r - op.thickness, 0);
+			const inner2 = op.thickness >= op.r ? -1 : inner * inner;
+			for (let dy = -op.r; dy <= op.r; dy++) {
+				for (let dx = -op.r; dx <= op.r; dx++) {
+					const d = dx * dx + dy * dy;
+					if (d <= r2 && d > inner2) setPx(op.cx + dx, op.cy + dy);
+				}
+			}
+			return;
+		}
+	}
+}
+
+// Pixel (dx,dy) is inside iff dx²·ry² + dy²·rx² <= rx²·ry² (boundary inclusive).
+function fillEllipse(
+	cx: number,
+	cy: number,
+	rx: number,
+	ry: number,
+	setPx: (x: number, y: number) => void,
+) {
+	const rx2 = rx * rx;
+	const ry2 = ry * ry;
+	const limit = rx2 * ry2;
+	for (let dy = -ry; dy <= ry; dy++) {
+		for (let dx = -rx; dx <= rx; dx++) {
+			if (dx * dx * ry2 + dy * dy * rx2 <= limit) setPx(cx + dx, cy + dy);
+		}
+	}
+}
+
+function checkThickness(
+	name: string,
+	thickness: number,
+	loc: Location,
+	spriteName: string,
+) {
+	if (thickness < 1) {
+		throw new RenderError(
+			`${name} thickness must be at least 1 (got ${thickness}).`,
+			opDiagnostic(
+				"render.bad_thickness",
+				`${name} thickness ${thickness} must be at least 1.`,
+				loc,
+				spriteName,
+			),
+		);
 	}
 }
 
@@ -271,6 +348,42 @@ function applyFlip(
 	}
 }
 
+function applyMirror(
+	pixels: Rgba[],
+	width: number,
+	height: number,
+	op: MirrorOp,
+	sprite: SpriteDecl,
+) {
+	if (op.axis !== "h" && op.axis !== "v") {
+		throw new RenderError(
+			`mirror axis must be \`h\` or \`v\` (got \`${op.axis}\`).`,
+			{
+				...opDiagnostic(
+					"render.bad_axis",
+					`invalid mirror axis \`${op.axis}\`.`,
+					op.loc,
+					sprite.name,
+				),
+				hint: "Use `mirror h` (copy left half onto right) or `mirror v` (copy top half onto bottom).",
+			},
+		);
+	}
+	if (op.axis === "h") {
+		for (let y = 0; y < height; y++) {
+			for (let x = 0; x < Math.floor(width / 2); x++) {
+				pixels[y * width + (width - 1 - x)] = pixels[y * width + x];
+			}
+		}
+	} else {
+		for (let y = 0; y < Math.floor(height / 2); y++) {
+			for (let x = 0; x < width; x++) {
+				pixels[(height - 1 - y) * width + x] = pixels[y * width + x];
+			}
+		}
+	}
+}
+
 function renderOps(
 	sprite: SpriteDecl,
 	palette: ResolvedPalette | undefined,
@@ -280,6 +393,10 @@ function renderOps(
 	for (const op of sprite.ops) {
 		if (op.type === "FlipOp") {
 			applyFlip(pixels, sprite.width, sprite.height, op, sprite);
+			continue;
+		}
+		if (op.type === "MirrorOp") {
+			applyMirror(pixels, sprite.width, sprite.height, op, sprite);
 			continue;
 		}
 		const color = resolveOpValue(op.value, palette, sprite.name);
