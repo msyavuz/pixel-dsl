@@ -13,13 +13,17 @@ export function parse(source: string): {
 	errors: Diagnostic[];
 } {
 	const lex = PixelLexer.tokenize(source);
-	const errors: Diagnostic[] = lex.errors.map(lexingErrorToDiagnostic);
+	const errors: Diagnostic[] = lex.errors.map((e) =>
+		lexingErrorToDiagnostic(e, source),
+	);
 
 	parserInstance.input = lex.tokens;
 	const cst = parserInstance.program();
 	const lastTok = lex.tokens[lex.tokens.length - 1];
 	errors.push(
-		...parserInstance.errors.map((e) => parsingErrorToDiagnostic(e, lastTok)),
+		...parserInstance.errors.map((e) =>
+			parsingErrorToDiagnostic(e, lastTok, lex.tokens),
+		),
 	);
 
 	if (parserInstance.errors.length > 0) {

@@ -23,7 +23,7 @@ import {
 
 class PixelParser extends CstParser {
 	constructor() {
-		super(allTokens);
+		super(allTokens, { recoveryEnabled: true });
 		this.performSelfAnalysis();
 	}
 

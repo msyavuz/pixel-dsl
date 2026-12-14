@@ -15,7 +15,7 @@ describe("computeDiagnostics", () => {
 	it("reports a parse error with a range", () => {
 		const diags = computeDiagnostics("palette p {");
 		expect(diags.length).toBeGreaterThan(0);
-		expect(diags[0].code).toBe("parse.unexpected");
+		expect(diags[0].code).toBe("parse.unexpected_eof");
 		expect(diags[0].severity).toBe(DiagnosticSeverity.Error);
 		expect(diags[0].range.start.line).toBe(0);
 	});

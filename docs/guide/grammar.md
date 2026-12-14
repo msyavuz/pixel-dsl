@@ -86,6 +86,17 @@ foo.pix:3:11: error[palette.invalid_hex]: Invalid hex color `#abcde`.
   hint: Hex colors must have exactly 3, 4, 6, or 8 hex digits.
 ```
 
+Lex and parse errors:
+
+| Code | Example message | Hint |
+| --- | --- | --- |
+| `lex.unknown_char` | ``Unexpected character `-`.`` | Negative coordinates are not supported; use 0..W-1 and 0..H-1. |
+| `parse.unexpected_token` | ``Unexpected `9`; expected `}` or another shape op.`` | Add the closing `}`; ops are `fill`, `rect`, ... |
+| `parse.unexpected_eof` | ``Unexpected end of input; expected `}` or another shape op.`` | Add the closing `}`; every `sprite` and `palette` body must end with one. |
+| `parse.unknown_op` | ``Unknown op `circl`.`` | Valid ops are `fill`, `rect`, `pixel`, `line`, `circle`, `flip`. |
+
+Error recovery: all lexer errors are reported. The parser recovers after a parse error, so errors in separate declarations are each reported, but errors close together may cascade into follow-on diagnostics; fix the first one first. No AST is produced when any error exists.
+
 ## Full example
 
 ```pix
