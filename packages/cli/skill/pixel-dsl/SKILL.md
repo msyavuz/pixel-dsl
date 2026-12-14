@@ -24,12 +24,14 @@ Pixel art is visual. Do **not** trust the source in your head — render it and
 actually view the PNG, then iterate. This is the single most important habit.
 
 1. Write a `.pix` file.
-2. Render it upscaled so it's visible, to a temp path:
+2. Validate it first: `pixel-dsl check sprite.pix --json`. Fix every diagnostic
+   (NDJSON on stdout, one object per line) until it exits `0`.
+3. Render it upscaled so it's visible, to a temp path:
    ```bash
    pixel-dsl build sprite.pix -o /tmp/preview.png --scale 24
    ```
-3. **View `/tmp/preview.png`** (open/read the image) and check it against intent.
-4. Fix coordinates/colors and repeat until it looks right.
+4. **View `/tmp/preview.png`** (open/read the image) and check it against intent.
+5. Fix coordinates/colors and repeat until it looks right.
 
 Render to `/tmp` while iterating; write the PNG to its real destination only once
 it looks correct.
@@ -45,11 +47,19 @@ pixel-dsl build <input.pix> -o <output.png> [options]
 | `-o, --output <path>` | output PNG (required) | — |
 | `-s, --scale <n>` | nearest-neighbor upscale, positive integer | `1` |
 | `--sprite <name>` | which sprite to render when a file has several | first |
+| `--all` | render every sprite to `<output>/<sprite>.png` (`-o` is a directory) | off |
+| `--json` | diagnostics as NDJSON on stdout | off |
 | `-w, --watch` | rebuild on file change | off |
+
+`pixel-dsl check <file.pix>... [--json]` parses and dry-renders every sprite and
+writes nothing (multiple files and quoted globs OK). Run it before `build`. Use
+`build --all -o dir/` for sheets with several sprites.
 
 Exit codes: `0` ok, `1` compile/render error (diagnostic on stderr), `2` bad flag.
 
-Diagnostics are stable and parseable — read them and self-correct:
+Diagnostics are stable and parseable — read them and self-correct. With `--json`
+each is one line: `{"file","line","col","severity","code","message","hint"}`
+(`hint` is `null` when absent). Human format:
 ```
 foo.pix:3:11: error[palette.invalid_hex]: Invalid hex color `#abcde`.
   hint: Hex colors must have exactly 3, 4, 6, or 8 hex digits.

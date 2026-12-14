@@ -1,6 +1,10 @@
 import type { Diagnostic } from "@pixel-dsl/core";
 import { describe, expect, it } from "vitest";
-import { formatDiagnostic, formatDiagnostics } from "./format.js";
+import {
+	formatDiagnostic,
+	formatDiagnosticJson,
+	formatDiagnostics,
+} from "./format.js";
 
 const sample: Diagnostic = {
 	code: "palette.invalid_hex",
@@ -47,5 +51,26 @@ describe("formatDiagnostics", () => {
 		};
 		const out = formatDiagnostics([sample, second], "foo.pix");
 		expect(out.split("\n")).toHaveLength(3); // 2 lines for first (with hint) + 1 for second
+	});
+});
+
+describe("formatDiagnosticJson", () => {
+	it("emits a stable single-line shape", () => {
+		const line = formatDiagnosticJson(sample, "a.pix");
+		expect(line).not.toContain("\n");
+		expect(JSON.parse(line)).toEqual({
+			file: "a.pix",
+			line: 3,
+			col: 11,
+			severity: "error",
+			code: "palette.invalid_hex",
+			message: "Invalid hex color `#abcde`.",
+			hint: "Hex colors must have exactly 3, 4, 6, or 8 hex digits.",
+		});
+	});
+
+	it("uses null when there is no hint", () => {
+		const { hint: _h, ...noHint } = sample;
+		expect(JSON.parse(formatDiagnosticJson(noHint, "a.pix")).hint).toBeNull();
 	});
 });

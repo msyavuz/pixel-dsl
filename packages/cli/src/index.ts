@@ -2,6 +2,7 @@
 import { readFileSync, watch } from "node:fs";
 import { Command } from "commander";
 import { type BuildArgs, runBuild } from "./build.js";
+import { runCheck } from "./check.js";
 import {
 	installSkill,
 	readBundledSkill,
@@ -24,9 +25,14 @@ program
 	.command("build")
 	.description("Compile a .pix file to a PNG.")
 	.argument("<input>", "input .pix file")
-	.requiredOption("-o, --output <path>", "output PNG path")
+	.requiredOption(
+		"-o, --output <path>",
+		"output PNG path (a directory with --all)",
+	)
 	.option("-s, --scale <n>", "upscale factor (positive integer)", "1")
 	.option("--sprite <name>", "sprite name to render (defaults to first)")
+	.option("--all", "render every sprite to <output>/<sprite>.png")
+	.option("--json", "emit diagnostics as NDJSON on stdout")
 	.option("-w, --watch", "rebuild whenever the input file changes")
 	.action(
 		(
@@ -35,9 +41,15 @@ program
 				output: string;
 				scale: string;
 				sprite?: string;
+				all?: boolean;
+				json?: boolean;
 				watch?: boolean;
 			},
 		) => {
+			if (opts.all && opts.sprite) {
+				process.stderr.write("error: --all cannot be combined with --sprite\n");
+				process.exit(2);
+			}
 			const scale = Number.parseInt(opts.scale, 10);
 			if (!Number.isInteger(scale) || scale < 1) {
 				process.stderr.write(
@@ -50,6 +62,8 @@ program
 				output: opts.output,
 				scale,
 				sprite: opts.sprite,
+				all: opts.all,
+				json: opts.json,
 			};
 			if (opts.watch) {
 				runWatch(args);
@@ -59,6 +73,16 @@ program
 			process.exit(ok ? 0 : 1);
 		},
 	);
+
+program
+	.command("check")
+	.description("Parse and dry-render every sprite; write nothing.")
+	.argument("<files...>", ".pix files or globs")
+	.option("--json", "emit diagnostics as NDJSON on stdout")
+	.action((files: string[], opts: { json?: boolean }) => {
+		const { ok } = runCheck({ files, json: opts.json });
+		process.exit(ok ? 0 : 1);
+	});
 
 const targetList = Object.values(TARGETS)
 	.map((t) => `${t.id} (${t.label})`)

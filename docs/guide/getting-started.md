@@ -18,6 +18,8 @@ Check it works:
 pixel-dsl --version
 ```
 
+Validate a file without writing anything with `pixel-dsl check hero.pix`.
+
 Or run it without installing, via `npx`:
 
 ```bash
