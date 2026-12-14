@@ -2,7 +2,7 @@
 	"name": "tree-sitter-pixel-dsl",
 	"version": "0.1.0",
 	"private": true,
-	"description": "Tree-sitter grammar for Pixel-DSL — incremental parsing and editor highlighting.",
+	"description": "Tree-sitter grammar for Pixel-DSL \u2014 incremental parsing and editor highlighting.",
 	"keywords": [
 		"tree-sitter",
 		"parser",
@@ -27,9 +27,11 @@
 	"scripts": {
 		"generate": "tree-sitter generate",
 		"ts-test": "tree-sitter test",
-		"ts-parse": "tree-sitter parse"
+		"ts-parse": "tree-sitter parse",
+		"test": "vitest"
 	},
 	"devDependencies": {
+		"@pixel-dsl/core": "workspace:*",
 		"tree-sitter-cli": "^0.26.0"
 	},
 	"tree-sitter": [

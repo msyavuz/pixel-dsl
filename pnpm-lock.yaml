@@ -106,6 +106,9 @@ importers:
 
   packages/tree-sitter:
     devDependencies:
+      '@pixel-dsl/core':
+        specifier: workspace:*
+        version: link:../core
       tree-sitter-cli:
         specifier: ^0.26.0
         version: 0.26.9
