@@ -25,6 +25,7 @@ describe("Visitor (source → AST)", () => {
 							long: "black",
 							short: "k",
 							hex: "#000000",
+							hexLoc: { line: 1, col: 23 },
 							loc: { line: 1, col: 15 },
 						},
 					],

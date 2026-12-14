@@ -94,6 +94,7 @@ function resolveCell(
 				severity: "error",
 				message: `Invalid hex color \`${cell.hex}\`.`,
 				loc: cell.loc,
+				hint: "Hex colors must have exactly 3, 4, 6, or 8 hex digits.",
 			});
 		}
 		return rgba;

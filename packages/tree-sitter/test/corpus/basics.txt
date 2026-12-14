@@ -77,3 +77,25 @@ sprite hero 2x2 {
       (identifier))
     (cell
       (transparent))))
+
+================================================================================
+malformed hex literals stay one token
+================================================================================
+
+palette p { black k #123456789 }
+sprite a 2x2 { fill #ggg }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (palette_decl
+    name: (identifier)
+    (palette_entry
+      long: (identifier)
+      short: (identifier)
+      color: (hex_color)))
+  (sprite_decl
+    name: (identifier)
+    size: (dimensions)
+    (fill_op
+      value: (hex_color))))

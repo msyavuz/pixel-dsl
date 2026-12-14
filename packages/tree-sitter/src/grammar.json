@@ -417,7 +417,7 @@
     },
     "hex_color": {
       "type": "PATTERN",
-      "value": "#[0-9a-fA-F]{3,8}"
+      "value": "#[0-9a-zA-Z_]*"
     },
     "dimensions": {
       "type": "PATTERN",

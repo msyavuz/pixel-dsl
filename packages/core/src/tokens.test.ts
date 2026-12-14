@@ -146,4 +146,18 @@ describe("Lexer", () => {
 			{ type: "Dimensions", image: "8x8" },
 		]);
 	});
+
+	it.each([
+		"#",
+		"#1",
+		"#12",
+		"#12345",
+		"#1234567",
+		"#123456789",
+		"#1234567890",
+		"#ggg",
+		"#12g",
+	])("lexes %s as a single HexColor token", (hex) => {
+		expect(typesAndImages(hex)).toEqual([{ type: "HexColor", image: hex }]);
+	});
 });

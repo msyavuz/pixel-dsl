@@ -103,7 +103,7 @@ module.exports = grammar({
 
 		transparent: (_) => ".",
 
-		hex_color: (_) => /#[0-9a-fA-F]{3,8}/,
+		hex_color: (_) => /#[0-9a-zA-Z_]*/,
 
 		dimensions: (_) => /\d+x\d+/,
 
