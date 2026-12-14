@@ -31,6 +31,10 @@ actually view the PNG, then iterate. This is the single most important habit.
 3. **View `/tmp/preview.png`** (open/read the image) and check it against intent.
 4. Fix coordinates/colors and repeat until it looks right.
 
+Sanity-check without rendering: `pixel-dsl info sprite.pix` (or `--json`) lists
+palettes, sprites, colours used and the bounding box of non-transparent pixels.
+Run `pixel-dsl fmt sprite.pix` before finishing to normalise layout (comments kept).
+
 Render to `/tmp` while iterating; write the PNG to its real destination only once
 it looks correct.
 

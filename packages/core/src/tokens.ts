@@ -9,7 +9,7 @@ export const WhiteSpace = createToken({
 export const LineComment = createToken({
 	name: "LineComment",
 	pattern: /\/\/[^\r\n]*/,
-	group: Lexer.SKIPPED,
+	group: "comments",
 });
 
 export const HexColor = createToken({

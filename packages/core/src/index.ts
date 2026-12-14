@@ -36,6 +36,7 @@ export function parse(source: string): {
 
 export type * from "./ast.js";
 export type { Diagnostic } from "./errors.js";
+export { format } from "./format.js";
 export {
 	parseHex,
 	type ResolvedPalette,

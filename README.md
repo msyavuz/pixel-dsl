@@ -44,6 +44,8 @@ sprite flag 16x12 palette=nes {
 ```bash
 npm install -g @pixel-dsl/cli
 pixel-dsl build hero.pix -o hero.png --scale 16
+pixel-dsl fmt hero.pix [--check]   # canonical formatting
+pixel-dsl info hero.pix [--json]   # inspect palettes and sprites
 ```
 
 ### Use with a coding agent
