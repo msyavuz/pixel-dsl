@@ -19,7 +19,7 @@
 			"name": "keyword.control.pix"
 		},
 		"hex": {
-			"match": "#[0-9a-fA-F]{3,8}\\b",
+			"match": "#[0-9a-zA-Z_]*",
 			"name": "constant.other.color.pix"
 		},
 		"dimensions": {

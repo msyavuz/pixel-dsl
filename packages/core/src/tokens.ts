@@ -14,7 +14,7 @@ export const LineComment = createToken({
 
 export const HexColor = createToken({
 	name: "HexColor",
-	pattern: /#[0-9a-fA-F]{3,8}/,
+	pattern: /#[0-9a-zA-Z_]*/,
 });
 
 export const Dimensions = createToken({

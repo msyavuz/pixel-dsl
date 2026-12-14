@@ -73,4 +73,21 @@ describe("resolveProgramPalettes", () => {
 			true,
 		);
 	});
+
+	it.each([
+		"#",
+		"#1",
+		"#12",
+		"#12345",
+		"#1234567",
+		"#123456789",
+		"#1234567890",
+		"#ggg",
+	])("reports a single palette.invalid_hex at the # for %s", (hex) => {
+		const ast = programOf(`palette nes {\n  foo f ${hex}\n}`);
+		const { errors } = resolveProgramPalettes(ast);
+		expect(errors).toHaveLength(1);
+		expect(errors[0].code).toBe("palette.invalid_hex");
+		expect(errors[0].loc).toMatchObject({ line: 2, col: 9 });
+	});
 });

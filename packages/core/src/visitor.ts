@@ -67,6 +67,7 @@ class PixelAstBuilder extends BaseVisitor {
 			long: ctx.long[0].image,
 			short: ctx.short[0].image,
 			hex: ctx.HexColor[0].image,
+			hexLoc: locOf(ctx.HexColor[0]),
 			loc: locOf(ctx.long[0]),
 		};
 	}

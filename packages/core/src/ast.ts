@@ -21,6 +21,7 @@ export interface PaletteEntry {
 	long: string;
 	short: string;
 	hex: string;
+	hexLoc: Location;
 	loc: Location;
 }
 

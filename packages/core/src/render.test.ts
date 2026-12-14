@@ -211,4 +211,47 @@ describe("render", () => {
 			}
 		});
 	});
+
+	describe("malformed inline hex", () => {
+		const bad = [
+			"#",
+			"#12",
+			"#12345",
+			"#1234567",
+			"#123456789",
+			"#1234567890",
+			"#ggg",
+		];
+		const header = "palette p { black k #000 }\n";
+		const cases: [string, (h: string) => string, number][] = [
+			[
+				"pixel",
+				(h) => `sprite a 2x2 palette=p {\n fill k\n pixel 0,0 ${h}\n}`,
+				3,
+			],
+			["fill", (h) => `sprite a 2x2 palette=p {\n fill ${h}\n}`, 2],
+			["rect", (h) => `sprite a 2x2 palette=p {\n rect 0,0 1,1 ${h}\n}`, 2],
+			["cell grid", (h) => `sprite a 2x2 palette=p {\n k k\n k ${h}\n}`, 3],
+		];
+		for (const [name, make, line] of cases) {
+			it.each(
+				bad,
+			)(`${name}: %s gives one render.invalid_hex at the #`, (hex) => {
+				const src = header + make(hex);
+				const ast = programOf(src);
+				try {
+					render(ast);
+					expect.unreachable();
+				} catch (e) {
+					expect(e).toBeInstanceOf(RenderError);
+					const d = (e as RenderError).diagnostic;
+					expect(d.code).toBe("render.invalid_hex");
+					expect(d.hint).toContain("exactly 3, 4, 6, or 8");
+					const srcLine = src.split("\n")[line];
+					expect(d.loc.line).toBe(line + 1);
+					expect(d.loc.col).toBe(srcLine.indexOf(hex) + 1);
+				}
+			});
+		}
+	});
 });

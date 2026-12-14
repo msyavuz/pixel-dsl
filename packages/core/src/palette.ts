@@ -75,7 +75,7 @@ export function resolvePalette(decl: PaletteDecl): {
 		}
 		const rgba = parseHex(entry.hex);
 		if (!rgba) {
-			errors.push(hexDiagnostic(entry.hex, entry.loc));
+			errors.push(hexDiagnostic(entry.hex, entry.hexLoc));
 			continue;
 		}
 		seenShort.set(entry.short, entry.loc);
