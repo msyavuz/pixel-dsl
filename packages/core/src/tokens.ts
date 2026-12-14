@@ -89,6 +89,8 @@ export const RBrace = createToken({ name: "RBrace", pattern: /\}/ });
 export const Equals = createToken({ name: "Equals", pattern: /=/ });
 export const Comma = createToken({ name: "Comma", pattern: /,/ });
 
+export const OP_KEYWORDS = ["fill", "rect", "pixel", "line", "circle", "flip"];
+
 export const allTokens = [
 	WhiteSpace,
 	LineComment,

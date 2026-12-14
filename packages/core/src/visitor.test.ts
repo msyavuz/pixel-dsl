@@ -114,7 +114,7 @@ describe("Visitor (source → AST)", () => {
 		expect(ast).toBeNull();
 		expect(errors.length).toBeGreaterThan(0);
 		expect(errors[0]).toMatchObject({
-			code: "parse.unexpected",
+			code: "parse.unexpected_eof",
 			severity: "error",
 			loc: { line: 1, col: expect.any(Number) },
 		});

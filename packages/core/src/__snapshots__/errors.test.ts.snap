@@ -1,0 +1,178 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`diagnostic messages > badFlip 1`] = `
+[
+  {
+    "code": "parse.unexpected_token",
+    "hint": "Use \`flip h\` (left-right) or \`flip v\` (top-bottom).",
+    "loc": {
+      "col": 21,
+      "line": 1,
+    },
+    "message": "Unexpected \`3\`; expected a name.",
+  },
+]
+`;
+
+exports[`diagnostic messages > badSize 1`] = `
+[
+  {
+    "code": "parse.unexpected_token",
+    "hint": "Sizes are written WxH, e.g. \`16x16\`.",
+    "loc": {
+      "col": 10,
+      "line": 1,
+    },
+    "message": "Unexpected \`8\`; expected a WxH size.",
+  },
+]
+`;
+
+exports[`diagnostic messages > badchars 1`] = `
+[
+  {
+    "code": "lex.unknown_char",
+    "hint": "Remove it or check for a typo; the only punctuation allowed is \`{ } = , .\`",
+    "loc": {
+      "col": 16,
+      "line": 1,
+    },
+    "message": "Unexpected character \`@\`.",
+  },
+  {
+    "code": "lex.unknown_char",
+    "hint": "Remove it or check for a typo; the only punctuation allowed is \`{ } = , .\`",
+    "loc": {
+      "col": 25,
+      "line": 1,
+    },
+    "message": "Unexpected character \`$\`.",
+  },
+]
+`;
+
+exports[`diagnostic messages > eofBody 1`] = `
+[
+  {
+    "code": "parse.unexpected_eof",
+    "hint": "Add the closing \`}\`; every \`sprite\` and \`palette\` body must end with one.",
+    "loc": {
+      "col": 21,
+      "line": 1,
+    },
+    "message": "Unexpected end of input; expected \`}\` or another shape op.",
+  },
+]
+`;
+
+exports[`diagnostic messages > missingBraceBeforeSprite 1`] = `
+[
+  {
+    "code": "parse.unexpected_token",
+    "hint": "Add the closing \`}\`; every \`sprite\` and \`palette\` body must end with one. A new declaration started before the previous one was closed.",
+    "loc": {
+      "col": 1,
+      "line": 2,
+    },
+    "message": "Unexpected \`sprite\`; expected \`}\` or another shape op.",
+  },
+]
+`;
+
+exports[`diagnostic messages > negative 1`] = `
+[
+  {
+    "code": "lex.unknown_char",
+    "hint": "Negative coordinates are not supported; use 0..W-1 and 0..H-1.",
+    "loc": {
+      "col": 22,
+      "line": 1,
+    },
+    "message": "Unexpected character \`-\`.",
+  },
+]
+`;
+
+exports[`diagnostic messages > negativeY 1`] = `
+[
+  {
+    "code": "lex.unknown_char",
+    "hint": "Negative coordinates are not supported; use 0..W-1 and 0..H-1.",
+    "loc": {
+      "col": 24,
+      "line": 1,
+    },
+    "message": "Unexpected character \`-\`.",
+  },
+]
+`;
+
+exports[`diagnostic messages > paletteMissingHex 1`] = `
+[
+  {
+    "code": "parse.unexpected_token",
+    "hint": "Palette entries are \`longname short #hex\`, e.g. \`black k #000000\`.",
+    "loc": {
+      "col": 21,
+      "line": 1,
+    },
+    "message": "Unexpected \`}\`; expected a hex color (#rrggbb).",
+  },
+]
+`;
+
+exports[`diagnostic messages > rectMissingPart 1`] = `
+[
+  {
+    "code": "parse.unexpected_token",
+    "hint": "Coordinates are written \`x,y\` with no spaces; \`rect\` and \`line\` take two of them (from and to).",
+    "loc": {
+      "col": 27,
+      "line": 1,
+    },
+    "message": "Unexpected \`k\`; expected \`,\`.",
+  },
+]
+`;
+
+exports[`diagnostic messages > strayRBrace 1`] = `
+[
+  {
+    "code": "parse.unexpected_token",
+    "hint": "Only \`palette\` and \`sprite\` declarations are allowed at the top level; check for an extra \`}\`.",
+    "loc": {
+      "col": 1,
+      "line": 1,
+    },
+    "message": "Unexpected \`}\`; expected \`sprite\` or \`palette\`.",
+  },
+]
+`;
+
+exports[`diagnostic messages > unknownOp 1`] = `
+[
+  {
+    "code": "parse.unknown_op",
+    "hint": "Valid ops are \`fill\`, \`rect\`, \`pixel\`, \`line\`, \`circle\`, \`flip\`.",
+    "loc": {
+      "col": 16,
+      "line": 1,
+    },
+    "message": "Unknown op \`circl\`.",
+  },
+]
+`;
+
+exports[`diagnostic messages > unknownOp2 1`] = `
+[
+  {
+    "code": "parse.unknown_op",
+    "hint": "Valid ops are \`fill\`, \`rect\`, \`pixel\`, \`line\`, \`circle\`, \`flip\`.",
+    "loc": {
+      "col": 16,
+      "line": 1,
+    },
+    "message": "Unknown op \`box\`.",
+  },
+]
+`;
