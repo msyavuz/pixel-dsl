@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 import { readFileSync, watch } from "node:fs";
 import { Command } from "commander";
-import { type BuildArgs, runBuild } from "./build.js";
+import { type BuildArgs, inferFormat, runBuild, UsageError } from "./build.js";
+import { parseSheetLayout } from "./export/sheet.js";
 import {
 	installSkill,
 	readBundledSkill,
@@ -17,16 +18,23 @@ const program = new Command();
 
 program
 	.name("pixel-dsl")
-	.description("Compile Pixel-DSL sources to PNG sprites.")
+	.description("Compile Pixel-DSL sources to PNG/SVG/GIF sprites.")
 	.version(pkg.version);
 
 program
 	.command("build")
-	.description("Compile a .pix file to a PNG.")
+	.description(
+		"Compile a .pix file to PNG, SVG or GIF (inferred from the output extension).",
+	)
 	.argument("<input>", "input .pix file")
-	.requiredOption("-o, --output <path>", "output PNG path")
+	.requiredOption("-o, --output <path>", "output path (.png, .svg or .gif)")
 	.option("-s, --scale <n>", "upscale factor (positive integer)", "1")
 	.option("--sprite <name>", "sprite name to render (defaults to first)")
+	.option(
+		"--sheet [layout]",
+		"pack all sprites into one PNG plus a .json atlas (horizontal or grid:N)",
+	)
+	.option("--fps <n>", "GIF frames per second (positive integer)", "8")
 	.option("-w, --watch", "rebuild whenever the input file changes")
 	.action(
 		(
@@ -35,6 +43,8 @@ program
 				output: string;
 				scale: string;
 				sprite?: string;
+				sheet?: string | true;
+				fps: string;
 				watch?: boolean;
 			},
 		) => {
@@ -45,12 +55,33 @@ program
 				);
 				process.exit(2);
 			}
+			const fps = Number(opts.fps);
+			if (!Number.isInteger(fps) || fps < 1) {
+				process.stderr.write(
+					`error: --fps must be a positive integer (got ${opts.fps})\n`,
+				);
+				process.exit(2);
+			}
 			const args: BuildArgs = {
 				input,
 				output: opts.output,
 				scale,
 				sprite: opts.sprite,
+				sheet: opts.sheet,
+				fps,
 			};
+			try {
+				inferFormat(args.output);
+				if (args.sheet !== undefined) {
+					parseSheetLayout(args.sheet);
+					if (inferFormat(args.output) !== "png") {
+						throw new UsageError("--sheet requires a .png output");
+					}
+				}
+			} catch (e) {
+				process.stderr.write(`error: ${(e as Error).message}\n`);
+				process.exit(2);
+			}
 			if (opts.watch) {
 				runWatch(args);
 				return;

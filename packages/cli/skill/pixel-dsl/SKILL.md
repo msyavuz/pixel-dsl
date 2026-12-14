@@ -37,17 +37,21 @@ it looks correct.
 ## CLI
 
 ```bash
-pixel-dsl build <input.pix> -o <output.png> [options]
+pixel-dsl build <input.pix> -o <output.png|svg|gif> [options]
 ```
 
 | Flag | Meaning | Default |
 |---|---|---|
-| `-o, --output <path>` | output PNG (required) | — |
+| `-o, --output <path>` | output; format from `.png`/`.svg`/`.gif` (required) | — |
 | `-s, --scale <n>` | nearest-neighbor upscale, positive integer | `1` |
 | `--sprite <name>` | which sprite to render when a file has several | first |
+| `--sheet [layout]` | all sprites into one PNG + `.json` atlas (`horizontal` or `grid:N`); needs `.png` | off |
+| `--fps <n>` | GIF frame rate (a `.gif` cycles all sprites in order) | `8` |
 | `-w, --watch` | rebuild on file change | off |
 
-Exit codes: `0` ok, `1` compile/render error (diagnostic on stderr), `2` bad flag.
+Exit codes: `0` ok, `1` compile/render error (diagnostic on stderr), `2` bad flag or unknown extension.
+
+SVG output (`-o x.svg`) is crisp `<rect>` runs; `--scale` sets width/height. GIF is limited to 255 colours plus transparency.
 
 Diagnostics are stable and parseable — read them and self-correct:
 ```

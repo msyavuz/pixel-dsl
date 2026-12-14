@@ -1,0 +1,17 @@
+palette p {
+  red r #ff0000
+  blue b #0000ff
+}
+
+sprite one 2x2 palette=p {
+  r b
+  b r
+}
+
+sprite two 3x1 palette=p {
+  r . b
+}
+
+sprite three 1x1 palette=p {
+  b
+}
