@@ -1,6 +1,6 @@
 # @pixel-dsl/cli
 
-Command-line compiler for [Pixel-DSL](https://github.com/msyavuz/pixel-dsl). Turns `.pix` sources into PNG sprites.
+Command-line compiler for [Pixel-DSL](https://github.com/msyavuz/pixel-dsl). Turns `.pix` sources into PNG, SVG or GIF sprites.
 
 ## Install
 
@@ -11,15 +11,17 @@ npm install -g @pixel-dsl/cli
 ## Usage
 
 ```bash
-pixel-dsl build <input.pix> -o <output.png> [options]
+pixel-dsl build <input.pix> -o <output.png|svg|gif> [options]
 ```
 
 ### Options
 
 | Flag | Description | Default |
 |---|---|---|
-| `-o, --output <path>` | output PNG path (required) | — |
-| `-s, --scale <n>` | nearest-neighbor upscale factor (positive integer) | `1` |
+| `-o, --output <path>` | output path; `.png`, `.svg` or `.gif` (required) | — |
+| `-s, --scale <n>` | upscale factor (positive integer) | `1` |
+| `--sheet [layout]` | pack all sprites into one PNG + `.json` atlas (`horizontal` or `grid:N`) | off |
+| `--fps <n>` | GIF frames per second | `8` |
 | `--sprite <name>` | sprite to render when the file declares multiple | first sprite |
 | `-w, --watch` | rebuild whenever the input file changes (runs until interrupted) | off |
 
@@ -35,7 +37,7 @@ pixel-dsl build hero.pix -o hero.png --scale 16 --watch
 
 | Code | Meaning |
 |---|---|
-| `0` | Success — PNG written |
+| `0` | Success — output written |
 | `1` | Compile/render error — diagnostic on stderr |
 | `2` | Bad CLI flag |
 
