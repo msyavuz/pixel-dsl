@@ -125,4 +125,18 @@ describe("Visitor (source → AST)", () => {
 		expect(ast).toBeNull();
 		expect(errors.some((e) => e.code === "lex.unknown_char")).toBe(true);
 	});
+
+	it("builds UseOp with and without flip, and a separate FlipOp after", () => {
+		const { ast, errors } = parse(
+			"sprite b 4x4 {\n use a at 1,2 flip v\n use c at 0,3\n flip h\n}",
+		);
+		expect(errors).toEqual([]);
+		const sprite = ast?.sprites[0];
+		expect(sprite?.nameLoc).toEqual({ line: 1, col: 8 });
+		expect(sprite?.ops).toMatchObject([
+			{ type: "UseOp", name: "a", x: 1, y: 2, flip: "v" },
+			{ type: "UseOp", name: "c", x: 0, y: 3, flip: undefined },
+			{ type: "FlipOp", axis: "h" },
+		]);
+	});
 });

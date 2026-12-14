@@ -14,6 +14,7 @@ import type {
 	RectOp,
 	SpriteDecl,
 	SpriteOp,
+	UseOp,
 } from "./ast.js";
 import { parserInstance } from "./parser.js";
 
@@ -85,6 +86,7 @@ class PixelAstBuilder extends BaseVisitor {
 			name: ctx.name[0].image,
 			width: w,
 			height: h,
+			nameLoc: locOf(ctx.name[0]),
 			palette: ctx.paletteName?.[0].image,
 			cells: (ctx.cell ?? []).map((n) => this.visit(n) as Cell),
 			ops: (ctx.op ?? []).map((n) => this.visit(n) as SpriteOp),
@@ -118,6 +120,7 @@ class PixelAstBuilder extends BaseVisitor {
 		lineOp?: CstNode[];
 		circleOp?: CstNode[];
 		flipOp?: CstNode[];
+		useOp?: CstNode[];
 	}): SpriteOp {
 		const node =
 			ctx.fillOp?.[0] ??
@@ -125,7 +128,8 @@ class PixelAstBuilder extends BaseVisitor {
 			ctx.pixelOp?.[0] ??
 			ctx.lineOp?.[0] ??
 			ctx.circleOp?.[0] ??
-			ctx.flipOp?.[0];
+			ctx.flipOp?.[0] ??
+			ctx.useOp?.[0];
 		if (!node) throw new Error("op: parser guarantees one of the op kinds");
 		return this.visit(node) as SpriteOp;
 	}
@@ -231,6 +235,26 @@ class PixelAstBuilder extends BaseVisitor {
 			r: Number.parseInt(ctx.radius[0].image, 10),
 			value: this.visit(ctx.opValue[0]) as OpValue,
 			loc: locOf(ctx.Circle[0]),
+		};
+	}
+
+	useOp(ctx: {
+		Use: IToken[];
+		name: IToken[];
+		at: CstNode[];
+		Flip?: IToken[];
+		axis?: IToken[];
+	}): UseOp {
+		const at = this.visit(ctx.at[0]) as { x: number; y: number };
+		return {
+			type: "UseOp",
+			name: ctx.name[0].image,
+			nameLoc: locOf(ctx.name[0]),
+			x: at.x,
+			y: at.y,
+			flip: ctx.axis?.[0].image,
+			flipLoc: ctx.Flip ? locOf(ctx.Flip[0]) : undefined,
+			loc: locOf(ctx.Use[0]),
 		};
 	}
 

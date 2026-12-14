@@ -29,13 +29,21 @@ export interface SpriteDecl {
 	name: string;
 	width: number;
 	height: number;
+	nameLoc: Location;
 	palette?: string;
 	cells: Cell[];
 	ops: SpriteOp[];
 	loc: Location;
 }
 
-export type SpriteOp = FillOp | RectOp | PixelOp | LineOp | CircleOp | FlipOp;
+export type SpriteOp =
+	| FillOp
+	| RectOp
+	| PixelOp
+	| LineOp
+	| CircleOp
+	| FlipOp
+	| UseOp;
 
 export type OpValue = PaletteRef | HexValue | TransparentCell;
 
@@ -85,6 +93,17 @@ export interface CircleOp {
 export interface FlipOp {
 	type: "FlipOp";
 	axis: string;
+	loc: Location;
+}
+
+export interface UseOp {
+	type: "UseOp";
+	name: string;
+	nameLoc: Location;
+	x: number;
+	y: number;
+	flip?: string;
+	flipLoc?: Location;
 	loc: Location;
 }
 

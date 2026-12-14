@@ -146,4 +146,13 @@ describe("Lexer", () => {
 			{ type: "Dimensions", image: "8x8" },
 		]);
 	});
+
+	it("lexes `use` and `at` as keywords but not as prefixes of identifiers", () => {
+		expect(typesAndImages("use at user attr")).toEqual([
+			{ type: "Use", image: "use" },
+			{ type: "At", image: "at" },
+			{ type: "Identifier", image: "user" },
+			{ type: "Identifier", image: "attr" },
+		]);
+	});
 });

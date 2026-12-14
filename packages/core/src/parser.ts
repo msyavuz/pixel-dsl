@@ -1,5 +1,6 @@
 import { CstParser } from "chevrotain";
 import {
+	At,
 	allTokens,
 	Circle,
 	Comma,
@@ -19,6 +20,7 @@ import {
 	Rect,
 	Slash,
 	Sprite,
+	Use,
 } from "./tokens.js";
 
 class PixelParser extends CstParser {
@@ -86,6 +88,7 @@ class PixelParser extends CstParser {
 			{ ALT: () => this.SUBRULE(this.lineOp) },
 			{ ALT: () => this.SUBRULE(this.circleOp) },
 			{ ALT: () => this.SUBRULE(this.flipOp) },
+			{ ALT: () => this.SUBRULE(this.useOp) },
 		]);
 	});
 
@@ -124,6 +127,21 @@ class PixelParser extends CstParser {
 	private flipOp = this.RULE("flipOp", () => {
 		this.CONSUME(Flip);
 		this.CONSUME(Identifier, { LABEL: "axis" });
+	});
+
+	private useOp = this.RULE("useOp", () => {
+		this.CONSUME(Use);
+		this.CONSUME(Identifier, { LABEL: "name" });
+		this.CONSUME(At);
+		this.SUBRULE(this.coord, { LABEL: "at" });
+		this.OPTION({
+			// same line only, so a following standalone `flip` op is not swallowed
+			GATE: () => this.LA(1).startLine === this.LA(0).startLine,
+			DEF: () => {
+				this.CONSUME(Flip);
+				this.CONSUME2(Identifier, { LABEL: "axis" });
+			},
+		});
 	});
 
 	private coord = this.RULE("coord", () => {
