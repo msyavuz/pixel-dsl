@@ -76,6 +76,7 @@ palette nes {
 
 ### Sprite
 
+<!-- check-docs: skip syntax template with placeholders -->
 ```pix
 sprite NAME WxH [palette=PNAME] {
   <body>
